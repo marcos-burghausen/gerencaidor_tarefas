@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task History Hub</title>
+    <link
+      rel="stylesheet"
+      href="/vendor/highlightjs/styles/github-dark.min.css"
+    />
+    <link rel="stylesheet" href="/vendor/quill/quill.snow.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div id="toastMessage" class="toast-message hidden"></div>
+      <nav class="top-nav surface">
+        <button
+          class="nav-tab is-active"
+          type="button"
+          data-view-trigger="tasks"
+        >
+          Tasks
+        </button>
+        <button class="nav-tab" type="button" data-view-trigger="references">
+          Base de consulta
+        </button>
+      </nav>
+      <header class="hero surface">
+        <div>
+          <p class="eyebrow">Task History Hub</p>
+          <!-- <h1>Controle seu dia a dia com historico util para feedback.</h1> -->
+          <p class="hero-copy">
+            Um tracker simples para registrar tasks, mudancas de status, notas
+            de contexto e consolidar um relatorio do periodo.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <!-- <a class="button button-secondary" href="/api/export.csv"
+            >Exportar CSV</a
+          > -->
+          <button id="refreshButton" class="button">Atualizar dados</button>
+        </div>
+      </header>
+
+      <section id="tasksView" data-view="tasks">
+        <section class="stats-grid" id="statsGrid"></section>
+        <section
+          id="activeTimerBanner"
+          class="surface timer-banner hidden"
+        ></section>
+
+        <main class="main-grid">
+          <section class="surface stack">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Projetos</p>
+                <h2>Contextos ativos</h2>
+              </div>
+            </div>
+
+            <form id="projectForm" class="stack compact-form">
+              <input
+                name="name"
+                type="text"
+                placeholder="Nome do projeto"
+                required
+              />
+              <textarea
+                name="description"
+                rows="3"
+                placeholder="Escopo ou objetivo"
+              ></textarea>
+              <div class="inline-form">
+                <input name="color" type="color" value="#1f6feb" />
+                <button class="button" type="submit">Criar projeto</button>
+              </div>
+            </form>
+
+            <div id="projectsList" class="project-list"></div>
+          </section>
+
+          <section class="surface stack">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Nova task</p>
+                <h2>Registrar trabalho</h2>
+              </div>
+            </div>
+
+            <form id="taskForm" class="stack compact-form">
+              <select name="projectId" id="taskProjectSelect" required></select>
+              <input
+                name="title"
+                type="text"
+                placeholder="Titulo da task"
+                required
+              />
+              <textarea
+                name="description"
+                rows="4"
+                placeholder="Contexto, combinados, links, observacoes"
+              ></textarea>
+              <textarea
+                name="observations"
+                rows="3"
+                placeholder="Observacoes permanentes da task, acordos e pontos de atencao"
+              ></textarea>
+              <div class="task-grid-inputs">
+                <select name="status">
+                  <option value="todo">A fazer</option>
+                  <option value="doing">Em andamento</option>
+                  <option value="done">Concluida</option>
+                </select>
+                <select name="priority">
+                  <option value="low">Baixa</option>
+                  <option value="medium" selected>Media</option>
+                  <option value="high">Alta</option>
+                  <option value="critical">Critica</option>
+                </select>
+                <input name="dueDate" type="date" />
+              </div>
+              <button class="button" type="submit">Criar task</button>
+            </form>
+          </section>
+        </main>
+
+        <!-- Horas Trabalhadas -->
+        <section class="surface stack">
+          <div class="work-hours-section">
+            <button
+              class="work-hours-toggle"
+              id="workHoursToggle"
+              type="button"
+            >
+              <span class="work-hours-icon">⏱️</span>
+              <span>Horas Trabalhadas</span>
+              <span class="work-hours-chevron">▼</span>
+            </button>
+            <div class="work-hours-content hidden" id="workHoursContent">
+              <div class="work-hours-controls">
+                <input
+                  type="date"
+                  id="workHoursDate"
+                  class="work-hours-date-input"
+                />
+                <button
+                  type="button"
+                  id="workHoursTodayButton"
+                  class="button button-small"
+                >
+                  Hoje
+                </button>
+              </div>
+              <div class="work-hours-summary" id="workHoursSummary"></div>
+              <div class="work-hours-bar" id="workHoursBar"></div>
+              <div class="work-hours-legend">
+                <div class="legend-item">
+                  <span class="legend-color worked"></span>
+                  <span>Trabalhadas</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color not-worked"></span>
+                  <span>Disponíveis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface stack">
+          <div class="section-heading filters-header">
+            <div>
+              <p class="eyebrow">Filtro</p>
+              <h2>Leitura rapida</h2>
+            </div>
+            <div class="filters-grid">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Buscar titulo ou descricao"
+              />
+              <div class="filter-group">
+                <button
+                  type="button"
+                  class="filter-dropdown-trigger"
+                  id="statusFilterTrigger"
+                >
+                  <span class="filter-dropdown-label">Status</span>
+                  <span class="filter-dropdown-value">Todos</span>
+                  <span class="filter-dropdown-arrow">▼</span>
+                </button>
+                <div class="filter-dropdown hidden" id="statusFilterDropdown">
+                  <div class="filter-options" id="statusFilterOptions">
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="todo" />
+                      <span>A fazer</span>
+                    </label>
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="doing" />
+                      <span>Em andamento</span>
+                    </label>
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="done" />
+                      <span>Concluida</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-group">
+                <button
+                  type="button"
+                  class="filter-dropdown-trigger"
+                  id="priorityFilterTrigger"
+                >
+                  <span class="filter-dropdown-label">Prioridade</span>
+                  <span class="filter-dropdown-value">Todas</span>
+                  <span class="filter-dropdown-arrow">▼</span>
+                </button>
+                <div class="filter-dropdown hidden" id="priorityFilterDropdown">
+                  <div class="filter-options" id="priorityFilterOptions">
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="low" />
+                      <span>Baixa</span>
+                    </label>
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="medium" />
+                      <span>Media</span>
+                    </label>
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="high" />
+                      <span>Alta</span>
+                    </label>
+                    <label class="filter-checkbox">
+                      <input type="checkbox" value="critical" />
+                      <span>Critica</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-group">
+                <button
+                  type="button"
+                  class="filter-dropdown-trigger"
+                  id="projectFilterTrigger"
+                >
+                  <span class="filter-dropdown-label">Projetos</span>
+                  <span class="filter-dropdown-value">Todos</span>
+                  <span class="filter-dropdown-arrow">▼</span>
+                </button>
+                <div class="filter-dropdown hidden" id="projectFilterDropdown">
+                  <div class="filter-options" id="projectFilterOptions">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tasksList" class="task-list"></div>
+        </section>
+
+        <section class="report-grid">
+          <section class="surface stack">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Timeline</p>
+                <h2>Historico detalhado</h2>
+              </div>
+            </div>
+            <div id="activityList" class="activity-list"></div>
+          </section>
+
+          <section class="surface stack">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Feedback</p>
+                <h2>Relatorio do periodo</h2>
+              </div>
+            </div>
+            <form id="reportForm" class="inline-form report-form">
+              <input name="from" type="date" required />
+              <input name="to" type="date" required />
+              <button class="button" type="submit">Gerar relatorio</button>
+            </form>
+            <pre id="reportOutput" class="report-output">
+Selecione um periodo para gerar um resumo consolidado.</pre
+            >
+          </section>
+        </section>
+      </section>
+
+      <section id="referencesView" class="hidden" data-view="references">
+        <section class="reference-workspace">
+          <aside class="reference-sidebar">
+            <div class="reference-sidebar-frame surface">
+              <div class="reference-sidebar-topbar">
+                <div>
+                  <p class="eyebrow">Workspace</p>
+                  <h2>Base de consulta</h2>
+                </div>
+                <button
+                  id="referenceNewButton"
+                  class="button button-secondary button-small"
+                  type="button"
+                >
+                  Nova referencia
+                </button>
+              </div>
+              <div class="reference-sidebar-copy">
+                <p>
+                  Biblioteca de documentos, comandos e notas operacionais com
+                  navegacao lateral continua.
+                </p>
+              </div>
+              <div class="reference-sidebar-toolbar">
+                <input
+                  id="referenceSearchInput"
+                  type="search"
+                  placeholder="Buscar titulo, descricao ou conteudo"
+                />
+                <select id="referenceCategoryFilter">
+                  <option value="all">Todas as categorias</option>
+                  <option value="git">Git</option>
+                  <option value="operacao">Operacao</option>
+                  <option value="link">Link</option>
+                  <option value="nota">Nota</option>
+                </select>
+              </div>
+              <div class="reference-sidebar-sections-label">
+                Favoritos e secoes
+              </div>
+              <div id="referencesList" class="reference-list"></div>
+            </div>
+          </aside>
+
+          <section class="reference-editor-panel">
+            <div class="reference-editor-shell surface">
+              <div class="reference-editor-topbar">
+                <div class="reference-editor-context">
+                  <div id="referenceEditorTrail" class="reference-editor-trail">
+                    Workspace / Base de consulta / Novo documento
+                  </div>
+                  <div class="reference-editor-identity">
+                    <span
+                      id="referenceEditorCategoryBadge"
+                      class="reference-editor-category-badge"
+                    >
+                      Nt
+                    </span>
+                    <div>
+                      <h2 id="referenceEditorHeading">Novo documento</h2>
+                      <p id="referenceEditorMeta" class="reference-editor-meta">
+                        Documento em branco pronto para comandos, notas ou
+                        links.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reference-editor-top-actions">
+                  <button
+                    id="referenceEditorNewButton"
+                    class="button button-secondary button-small"
+                    type="button"
+                  >
+                    Novo
+                  </button>
+                  <button
+                    id="referenceEditorFavoriteButton"
+                    class="button button-secondary button-small"
+                    type="button"
+                  >
+                    Favoritar
+                  </button>
+                  <button
+                    id="referenceEditorOpenLinkButton"
+                    class="button button-secondary button-small hidden"
+                    type="button"
+                  >
+                    Abrir link
+                  </button>
+                  <button
+                    id="referenceFormCancelButton"
+                    class="button button-secondary hidden"
+                    type="button"
+                  >
+                    Cancelar edicao
+                  </button>
+                </div>
+              </div>
+              <div class="reference-document-shell">
+                <form id="referenceForm" class="reference-form compact-form">
+                  <input name="referenceId" type="hidden" />
+                  <input name="content" type="hidden" />
+                  <div class="reference-page-cover" aria-hidden="true"></div>
+                  <div class="reference-document-header">
+                    <div class="reference-document-meta">
+                      <label class="reference-icon-picker">
+                        <span class="reference-icon-label">Icone:</span>
+                        <input
+                          name="icon"
+                          type="text"
+                          maxlength="2"
+                          placeholder="📄"
+                          class="reference-icon-input"
+                          title="Emoji ou icone da pagina (max 2 caracteres)"
+                        />
+                      </label>
+                      <select name="category" required>
+                        <option value="git">Git</option>
+                        <option value="operacao">Operacao</option>
+                        <option value="link">Link</option>
+                        <option value="nota">Nota</option>
+                      </select>
+                      <input
+                        name="sectionKey"
+                        type="text"
+                        placeholder="Secao opcional"
+                      />
+                      <label class="reference-flag-toggle">
+                        <input name="isFavorite" type="checkbox" />
+                        <span>Fixar em favoritos</span>
+                      </label>
+                    </div>
+                    <input
+                      name="title"
+                      class="reference-title-input"
+                      type="text"
+                      placeholder="Sem titulo"
+                      required
+                    />
+                    <textarea
+                      name="description"
+                      rows="2"
+                      class="reference-description-input"
+                      placeholder="Escreva um resumo curto para contextualizar este documento"
+                    ></textarea>
+                    <input
+                      name="url"
+                      class="reference-link-input"
+                      type="url"
+                      placeholder="URL opcional"
+                    />
+                  </div>
+                  <section
+                    class="rich-editor"
+                    aria-label="Editor de conteudo formatado"
+                  >
+                    <div
+                      id="referenceEditorToolbar"
+                      class="rich-editor-toolbar"
+                      role="toolbar"
+                      aria-label="Formatacao do texto"
+                    >
+                      <div class="rich-editor-toolbar-primary">
+                        <span class="ql-formats ql-formats-primary">
+                          <select class="ql-header">
+                            <option selected></option>
+                            <option value="1"></option>
+                            <option value="2"></option>
+                          </select>
+                        </span>
+                        <span class="ql-formats ql-formats-primary">
+                          <button class="ql-bold" title="Negrito"></button>
+                          <button class="ql-italic" title="Italico"></button>
+                          <button
+                            class="ql-underline"
+                            title="Sublinhado"
+                          ></button>
+                          <button class="ql-link" title="Link"></button>
+                        </span>
+                        <div class="rich-editor-toolbar-context">
+                          <span class="ql-formats ql-formats-primary">
+                            <button
+                              class="ql-list"
+                              value="ordered"
+                              title="Lista numerada"
+                            ></button>
+                            <button
+                              class="ql-list"
+                              value="bullet"
+                              title="Lista com marcadores"
+                            ></button>
+                            <button
+                              class="ql-blockquote"
+                              title="Citacao"
+                            ></button>
+                            <button
+                              class="ql-code-block"
+                              title="Bloco de codigo"
+                            ></button>
+                            <button
+                              class="ql-clean"
+                              title="Limpar formatacao"
+                            ></button>
+                          </span>
+                          <details class="editor-toolbar-menu">
+                            <summary class="editor-toolbar-menu-trigger">
+                              Estilo
+                            </summary>
+                            <div class="editor-toolbar-menu-panel">
+                              <label
+                                class="editor-tool-select-wrap"
+                                title="Tamanho da fonte"
+                              >
+                                <span>Tamanho</span>
+                                <select class="ql-size editor-tool-select">
+                                  <option value="">Fonte</option>
+                                  <option value="12px">12</option>
+                                  <option value="14px">14</option>
+                                  <option value="16px">16</option>
+                                  <option value="18px">18</option>
+                                  <option value="22px">22</option>
+                                  <option value="28px">28</option>
+                                </select>
+                              </label>
+                              <label
+                                class="editor-tool-select-wrap"
+                                title="Cor da fonte"
+                              >
+                                <span>Fonte</span>
+                                <select class="ql-color editor-tool-select">
+                                  <option selected></option>
+                                  <option value="#edf3f6"></option>
+                                  <option value="#ffd166"></option>
+                                  <option value="#ff7a3d"></option>
+                                  <option value="#39b3a2"></option>
+                                  <option value="#8ecae6"></option>
+                                  <option value="#e76f51"></option>
+                                </select>
+                              </label>
+                              <label
+                                class="editor-tool-select-wrap"
+                                title="Cor de realce"
+                              >
+                                <span>Realce</span>
+                                <select
+                                  class="ql-background editor-tool-select"
+                                >
+                                  <option selected></option>
+                                  <option value="#d97706"></option>
+                                  <option value="#264653"></option>
+                                  <option value="#2a9d8f"></option>
+                                  <option value="#8d99ae"></option>
+                                  <option value="#7f5539"></option>
+                                </select>
+                              </label>
+                            </div>
+                          </details>
+                          <details class="editor-toolbar-menu">
+                            <summary class="editor-toolbar-menu-trigger">
+                              Blocos
+                            </summary>
+                            <div class="editor-toolbar-menu-panel">
+                              <label
+                                class="editor-tool-select-wrap"
+                                title="Linguagem do bloco de codigo"
+                              >
+                                <span>Codigo</span>
+                                <select
+                                  id="referenceCodeLanguageSelect"
+                                  class="editor-tool-select"
+                                >
+                                  <option value="plaintext">Texto</option>
+                                  <option value="bash">Bash</option>
+                                  <option value="sql">SQL</option>
+                                  <option value="javascript">JavaScript</option>
+                                  <option value="json">JSON</option>
+                                  <option value="yaml">YAML</option>
+                                  <option value="python">Python</option>
+                                </select>
+                              </label>
+                              <button
+                                type="button"
+                                id="referenceApplyCodeLanguageButton"
+                                class="editor-tool-button"
+                                title="Aplicar linguagem ao bloco de codigo atual"
+                              >
+                                Aplicar linguagem
+                              </button>
+                              <label
+                                class="editor-tool-select-wrap"
+                                title="Bloco de aviso"
+                              >
+                                <span>Aviso</span>
+                                <select
+                                  id="referenceCalloutToneSelect"
+                                  class="editor-tool-select"
+                                >
+                                  <option value="info">Info</option>
+                                  <option value="warning" selected>
+                                    Aviso
+                                  </option>
+                                  <option value="success">Sucesso</option>
+                                </select>
+                              </label>
+                              <button
+                                type="button"
+                                id="referenceApplyCalloutButton"
+                                class="editor-tool-button"
+                                title="Aplicar bloco de aviso na selecao atual"
+                              >
+                                Aplicar aviso
+                              </button>
+                            </div>
+                          </details>
+                          <details class="editor-toolbar-menu">
+                            <summary class="editor-toolbar-menu-trigger">
+                              Tabela
+                            </summary>
+                            <div
+                              class="editor-toolbar-menu-panel editor-toolbar-menu-panel-table"
+                            >
+                              <button
+                                type="button"
+                                id="referenceInsertTableButton"
+                                class="editor-tool-button"
+                                title="Inserir tabela"
+                              >
+                                Inserir tabela
+                              </button>
+                              <button
+                                type="button"
+                                id="referenceInsertRowBelowButton"
+                                class="editor-tool-button editor-tool-button-compact"
+                                title="Inserir linha abaixo"
+                              >
+                                + linha
+                              </button>
+                              <button
+                                type="button"
+                                id="referenceInsertColumnRightButton"
+                                class="editor-tool-button editor-tool-button-compact"
+                                title="Inserir coluna a direita"
+                              >
+                                + coluna
+                              </button>
+                              <button
+                                type="button"
+                                id="referenceDeleteRowButton"
+                                class="editor-tool-button editor-tool-button-compact"
+                                title="Remover linha atual"
+                              >
+                                - linha
+                              </button>
+                              <button
+                                type="button"
+                                id="referenceDeleteColumnButton"
+                                class="editor-tool-button editor-tool-button-compact"
+                                title="Remover coluna atual"
+                              >
+                                - coluna
+                              </button>
+                              <button
+                                type="button"
+                                id="referenceDeleteTableButton"
+                                class="editor-tool-button editor-tool-button-compact"
+                                title="Excluir tabela atual"
+                              >
+                                Excluir tabela
+                              </button>
+                            </div>
+                          </details>
+                        </div>
+                      </div>
+                      <p class="rich-editor-toolbar-hint">
+                        Digite / dentro do editor para inserir blocos e abra
+                        mais opcoes ao focar o documento.
+                      </p>
+                    </div>
+                    <div
+                      id="referenceSlashMenu"
+                      class="reference-slash-menu hidden"
+                    >
+                      <div class="reference-slash-menu-header">
+                        Inserir bloco
+                      </div>
+                      <div
+                        id="referenceSlashMenuList"
+                        class="reference-slash-menu-list"
+                      ></div>
+                    </div>
+                    <div
+                      id="referenceRichEditor"
+                      class="rich-editor-surface"
+                    ></div>
+                  </section>
+                  <div class="reference-form-footer">
+                    <button
+                      id="referenceSubmitButton"
+                      class="button"
+                      type="submit"
+                    >
+                      Salvar referencia
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </div>
+
+    <template id="referenceCardTemplate">
+      <article class="reference-card reference-card-sidebar reveal">
+        <div class="reference-card-top">
+          <span class="reference-category-badge"></span>
+          <div class="reference-card-main">
+            <h3 class="reference-title"></h3>
+            <small class="reference-meta"></small>
+          </div>
+          <div class="reference-actions"></div>
+        </div>
+        <p class="reference-description hidden"></p>
+        <div class="reference-content hidden"></div>
+        <a
+          class="reference-link hidden"
+          target="_blank"
+          rel="noreferrer noopener"
+          >Abrir link</a
+        >
+      </article>
+    </template>
+
+    <template id="taskCardTemplate">
+      <article class="task-card reveal">
+        <button class="task-card-summary" type="button">
+          <div class="task-card-top">
+            <div>
+              <span class="task-project-pill"></span>
+              <h3 class="task-title"></h3>
+            </div>
+            <div class="task-summary-right">
+              <div class="badge-row">
+                <span class="badge status-badge"></span>
+                <span class="badge priority-badge"></span>
+              </div>
+              <span class="task-expand-indicator">Expandir</span>
+            </div>
+          </div>
+        </button>
+        <div class="task-card-details hidden">
+          <p class="task-description"></p>
+          <div class="task-grid-inputs editable-grid">
+            <label class="field-label-group">
+              <span>Titulo</span>
+              <input data-field="title" type="text" />
+            </label>
+            <label class="field-label-group">
+              <span>Status</span>
+              <select data-field="status">
+                <option value="todo">A fazer</option>
+                <option value="doing">Em andamento</option>
+                <option value="done">Concluida</option>
+              </select>
+            </label>
+            <label class="field-label-group">
+              <span>Prioridade</span>
+              <select data-field="priority">
+                <option value="low">Baixa</option>
+                <option value="medium">Media</option>
+                <option value="high">Alta</option>
+                <option value="critical">Critica</option>
+              </select>
+            </label>
+            <label class="field-label-group">
+              <span>Prazo</span>
+              <input data-field="dueDate" type="date" />
+            </label>
+            <label class="field-label-group">
+              <span>Projeto</span>
+              <select
+                data-field="projectId"
+                class="task-project-select"
+              ></select>
+            </label>
+          </div>
+          <label class="field-label-group task-textarea-group">
+            <span>Descricao</span>
+            <textarea data-field="description" rows="3"></textarea>
+          </label>
+          <label class="field-label-group task-textarea-group">
+            <span>Observacoes permanentes</span>
+            <textarea
+              data-field="observations"
+              rows="3"
+              placeholder="Observacoes permanentes da task"
+            ></textarea>
+          </label>
+          <div class="task-footer">
+            <div class="task-timestamps"></div>
+            <button class="button button-small save-task-button" type="button">
+              Salvar alteracoes
+            </button>
+          </div>
+          <section class="task-section-grid">
+            <div class="task-section-block">
+              <div class="task-section-heading">
+                <strong>Progresso</strong>
+                <span>Entradas rapidas do que avancou</span>
+              </div>
+              <div class="progress-list"></div>
+              <form class="progress-form inline-form">
+                <input
+                  name="message"
+                  type="text"
+                  placeholder="Ex.: endpoint finalizado, alinhamento feito, bloqueio removido"
+                  required
+                />
+                <button
+                  class="button button-secondary button-small"
+                  type="submit"
+                >
+                  Registrar progresso
+                </button>
+              </form>
+            </div>
+
+            <div class="task-section-block">
+              <div class="task-section-heading">
+                <strong>Tempo</strong>
+                <span>Use timer ou lancamento manual</span>
+              </div>
+              <div class="time-summary"></div>
+              <div class="timer-actions">
+                <button
+                  class="button button-small start-timer-button"
+                  type="button"
+                >
+                  Iniciar timer
+                </button>
+                <button
+                  class="button button-secondary button-small stop-timer-button"
+                  type="button"
+                >
+                  Parar timer
+                </button>
+              </div>
+              <form class="time-entry-form stack compact-form">
+                <div class="task-grid-inputs manual-time-grid">
+                  <div class="manual-picker" data-picker-field="startedAt">
+                    <input name="startedAt" type="hidden" required />
+                    <button
+                      class="manual-picker-trigger"
+                      data-picker-trigger="startedAt"
+                      type="button"
+                    >
+                      <span class="manual-picker-caption">Inicio</span>
+                      <strong class="manual-picker-value"
+                        >Selecionar data e hora</strong
+                      >
+                    </button>
+                    <div
+                      class="manual-picker-popover hidden"
+                      data-picker-popover
+                    >
+                      <div class="manual-picker-popover-grid">
+                        <label>
+                          <span>Data</span>
+                          <input data-picker-date type="date" />
+                        </label>
+                        <label>
+                          <span>Hora</span>
+                          <input data-picker-time type="time" step="60" />
+                        </label>
+                      </div>
+                      <div class="manual-picker-actions">
+                        <button
+                          class="button button-tertiary button-small"
+                          data-picker-clear
+                          type="button"
+                        >
+                          Limpar
+                        </button>
+                        <button
+                          class="button button-secondary button-small"
+                          data-picker-now
+                          type="button"
+                        >
+                          Hoje
+                        </button>
+                        <button
+                          class="button button-small"
+                          data-picker-confirm
+                          type="button"
+                        >
+                          OK
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="manual-picker" data-picker-field="endedAt">
+                    <input name="endedAt" type="hidden" required />
+                    <button
+                      class="manual-picker-trigger"
+                      data-picker-trigger="endedAt"
+                      type="button"
+                    >
+                      <span class="manual-picker-caption">Fim</span>
+                      <strong class="manual-picker-value"
+                        >Selecionar data e hora</strong
+                      >
+                    </button>
+                    <div
+                      class="manual-picker-popover hidden"
+                      data-picker-popover
+                    >
+                      <div class="manual-picker-popover-grid">
+                        <label>
+                          <span>Data</span>
+                          <input data-picker-date type="date" />
+                        </label>
+                        <label>
+                          <span>Hora</span>
+                          <input data-picker-time type="time" step="60" />
+                        </label>
+                      </div>
+                      <div class="manual-picker-actions">
+                        <button
+                          class="button button-tertiary button-small"
+                          data-picker-clear
+                          type="button"
+                        >
+                          Limpar
+                        </button>
+                        <button
+                          class="button button-secondary button-small"
+                          data-picker-now
+                          type="button"
+                        >
+                          Hoje
+                        </button>
+                        <button
+                          class="button button-small"
+                          data-picker-confirm
+                          type="button"
+                        >
+                          OK
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  name="note"
+                  type="text"
+                  placeholder="Contexto opcional do tempo registrado"
+                />
+                <div class="manual-time-actions">
+                  <button class="button button-small" type="submit">
+                    Registrar tempo manual
+                  </button>
+                </div>
+              </form>
+              <div class="time-form-status hidden"></div>
+              <div class="time-entry-list"></div>
+            </div>
+          </section>
+          <form class="note-form inline-form">
+            <input
+              name="message"
+              type="text"
+              placeholder="Adicionar nota de contexto ou combinados"
+              required
+            />
+            <button class="button button-secondary button-small" type="submit">
+              Registrar nota
+            </button>
+          </form>
+        </div>
+      </article>
+    </template>
+
+    <script src="/vendor/highlightjs/highlight.min.js" defer></script>
+    <script src="/vendor/quill/quill.js" defer></script>
+    <script src="/vendor/dompurify/purify.min.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

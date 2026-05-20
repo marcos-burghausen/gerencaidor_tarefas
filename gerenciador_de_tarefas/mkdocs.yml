@@ -1,0 +1,97 @@
+site_name: Task History Hub
+site_description: Sistema de rastreamento de tarefas e horas trabalhadas
+site_author: Task History Hub Team
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    # Palette toggle for dark mode
+    - scheme: slate
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Modo claro
+    # Palette toggle for light mode
+    - scheme: default
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Modo escuro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Início: index.md
+  - Guia de Início:
+      - Instalação: getting-started/installation.md
+      - Primeira Execução: getting-started/first-run.md
+      - Configuração: getting-started/configuration.md
+  - Funcionalidades:
+      - Visão Geral: features/overview.md
+      - Gerenciamento de Tasks: features/tasks.md
+      - Projetos: features/projects.md
+      - Controle de Tempo: features/time-tracking.md
+      - Horas Trabalhadas: features/work-hours.md
+      - Base de Consulta: features/references.md
+      - Relatórios: features/reports.md
+  - API:
+      - Referência: api/reference.md
+  - Desenvolvimento:
+      - Arquitetura: development/architecture.md
+      - Banco de Dados: development/database.md
+      - Migração V1 → V2:
+          - Resumo Executivo: migration/RESUMO_EXECUTIVO.md
+          - Visão Geral: migration/00-OVERVIEW.md
+          - Setup: migration/01-SETUP.md
+          - Banco de Dados: migration/02-DATABASE.md
+          - Backend Core: migration/03-BACKEND-CORE.md
+          - Auth: migration/04-AUTH.md
+          - API Projects: migration/05-API-PROJECTS.md
+          - API Tasks: migration/06-API-TASKS.md
+          - Timer System: migration/07-TIMER-SYSTEM.md
+          - Work Hours: migration/08-WORK-HOURS.md
+          - WebSocket: migration/09-WEBSOCKET.md
+          - Frontend Setup: migration/11-FRONTEND-SETUP.md
+          - Components: migration/12-COMPONENTS.md
+          - State Management: migration/13-STATE-MANAGEMENT.md
+          - Features: migration/14-FEATURES.md
+          - Testing: migration/15-TESTING.md
+          - Docker: migration/16-DOCKER.md
+          - CI-CD: migration/17-CI-CD.md
+          - Monitoring: migration/18-MONITORING.md
+          - Deployment: migration/19-DEPLOYMENT.md
+          - Final: migration/20-FINAL.md
+          - Checklist: migration/CHECKLIST.md
+          - Features Profissionais: migration/FEATURES_PROFISSIONAIS.md
+          - Prompt Design Frontend: migration/PROMPT_DESIGN_FRONTEND.md
+          - Protótipo UI: migration/prototipo_ui/index.md

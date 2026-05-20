@@ -1,0 +1,22 @@
+services:
+  task-history-hub:
+    build: .
+    container_name: task-history-hub
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_PATH: /app/data/task-history.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  docs:
+    image: squidfunk/mkdocs-material:latest
+    container_name: task-history-docs
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/docs
+    command: serve --dev-addr=0.0.0.0:8000
+    restart: unless-stopped

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+            margin: 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .task-card-border {
+            border-left-width: 4px;
+        }
+        /* Custom scrollbar for data-heavy sections */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #adc6ff;
+        }
+        /* Specific expanded view container styling */
+        .expanded-view-bg {
+            background-color: #1a1a1a;
+        }
+        .expanded-card-bg {
+            background-color: #2a2a2a;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#6ffbbe",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-variant": "#353535",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#003824",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#424754",
+                        "surface-container-highest": "#353535",
+                        "inverse-primary": "#005ac2",
+                        "on-secondary-fixed": "#23005c",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-container": "#00311f",
+                        "secondary-fixed": "#e9ddff",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#c4abff",
+                        "on-background": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "primary": "#adc6ff",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-container": "#00a572",
+                        "surface-container-high": "#2a2a2a",
+                        "background": "#131313",
+                        "surface-tint": "#adc6ff",
+                        "surface": "#131313",
+                        "surface-dim": "#131313",
+                        "on-primary": "#002e6a",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary": "#d0bcff",
+                        "tertiary": "#4edea3",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary": "#3c0091",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary-container": "#00285d",
+                        "secondary-container": "#571bc1",
+                        "surface-bright": "#393939",
+                        "outline": "#8c909f",
+                        "surface-container": "#20201f",
+                        "surface-container-low": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[250px] bg-surface-container-low border-r border-outline-variant flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-sm flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">task_alt</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">Task History Hub</h1>
+<span class="font-label-md text-label-md text-on-surface-variant">Productivity Suite</span>
+</div>
+</div>
+<nav class="flex-grow space-y-base">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-primary font-bold border-r-2 border-primary bg-primary/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md text-label-md">Worked Hours</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-md text-label-md">Knowledge Base</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-lg">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-[250px] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-lg w-[calc(100%-250px)] z-40">
+<div class="flex items-center flex-grow max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-sm pl-10 pr-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search tasks, projects, or history..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg ml-lg">
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">timer</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface font-bold leading-none">Alex Rivera</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Senior Lead</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_MoNv-tmShOfLYI248jcL2D6uStTbFaq1_S2GlfXNbTQIN_x2xWt1E6Mp6i4e9v_RDj11fLaNhjIMIuifLMqSywx1ilXPBXBdOKCRs4xBks4C-zqY92KFDEotFDspsl3zAffJz1h6q6Q8Hr3OnoS80dRpoCxY3eP92Nd95Er0w72nezn1M4K5pTFHCkFiqh-z4WiDBsXZASM6jlzHlfgzjokaPpnNgVoXpxVR-uxsxDSmNVUtclWzqvePcYLflVDPVzfX7aky01g0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[250px] mt-16 p-lg bg-surface min-h-[calc(100vh-64px)]">
+<!-- Dashboard Header & Filters -->
+<div class="flex flex-col gap-lg mb-xl">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Task Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">You have 12 tasks remaining for this sprint cycle.</p>
+</div>
+<button class="bg-primary hover:opacity-90 text-on-primary font-bold px-lg py-sm rounded-lg flex items-center gap-sm transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-md text-label-md">New Task</span>
+</button>
+</div>
+<!-- Filters -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-base">
+<div class="flex items-center gap-lg">
+<button class="font-label-md text-label-md text-primary border-b-2 border-primary pb-sm px-sm">All Tasks</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-sm px-sm transition-colors">To Do</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-sm px-sm transition-colors">In Progress</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface pb-sm px-sm transition-colors">Done</button>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant border border-outline-variant rounded py-xs px-sm hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Sort by
+</button>
+<div class="flex bg-surface-container-high rounded p-xs">
+<button class="p-xs bg-surface-container-highest rounded text-primary">
+<span class="material-symbols-outlined text-[18px]">view_list</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task List with Expanded Item -->
+<div class="flex flex-col gap-sm">
+<!-- Header Row -->
+<div class="grid grid-cols-12 px-lg py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-5">Task Details</div>
+<div class="col-span-2">Project</div>
+<div class="col-span-2">Due Date</div>
+<div class="col-span-2">Priority</div>
+<div class="col-span-1 text-right">Actions</div>
+</div>
+<!-- Task Item 1 (Collapsed) -->
+<div class="grid grid-cols-12 items-center px-lg py-md bg-surface-container-high rounded-xl border border-outline-variant task-card-border border-l-error hover:border-primary/50 transition-colors duration-200 group cursor-pointer">
+<div class="col-span-5 flex items-center gap-md">
+<button class="w-6 h-6 border-2 border-outline-variant rounded flex items-center justify-center hover:border-primary">
+<span class="material-symbols-outlined text-[16px] text-transparent">check</span>
+</button>
+<div class="flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface group-hover:text-primary transition-colors leading-tight">Revise Architecture Documentation</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Update the system diagrams for the Q4 release.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md bg-secondary-container/20 text-on-secondary-container px-sm py-xs rounded">Core Engine</span>
+</div>
+<div class="col-span-2 flex items-center gap-xs font-body-md text-body-md text-error">
+<span class="material-symbols-outlined text-[18px]">event</span> Oct 24, 2023
+        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-xs px-sm py-xs bg-error-container text-on-error-container font-label-sm text-label-sm rounded uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> High
+            </span>
+</div>
+<div class="col-span-1 text-right">
+<button class="p-xs text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- EXPANDED TASK VIEW (Task Item 2 Simulated Expansion) -->
+<div class="flex flex-col expanded-view-bg rounded-xl border border-primary/40 task-card-border border-l-tertiary overflow-hidden">
+<!-- Header -->
+<div class="flex justify-between items-center px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="px-sm py-xs bg-tertiary/10 text-tertiary rounded-full font-label-sm text-label-sm">Fintech Hub</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">API Integration Tests</h3>
+</div>
+<div class="flex items-center gap-md">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-tighter">Status: </span>
+<span class="px-md py-1 bg-surface-container-highest text-tertiary rounded-full font-label-md border border-tertiary/30">Em andamento</span>
+<span class="px-md py-1 bg-surface-container-highest text-on-surface-variant rounded-full font-label-md border border-outline-variant/30 ml-md">Prioridade: Média</span>
+<button class="ml-lg text-on-surface-variant hover:text-on-surface font-label-md uppercase tracking-widest flex items-center gap-xs">
+                    Recolher <span class="material-symbols-outlined text-[18px]">expand_less</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Details Content -->
+<div class="p-lg space-y-lg">
+<!-- Editable Grid -->
+<div class="grid grid-cols-5 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Título</label>
+<input class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none bg-surface-container-low" type="text" value="API Integration Tests"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Status</label>
+<select class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none bg-surface-container-low">
+<option>A fazer</option>
+<option selected="">Em andamento</option>
+<option>Concluído</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Prioridade</label>
+<select class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none bg-surface-container-low">
+<option>Baixa</option>
+<option selected="">Média</option>
+<option>Alta</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Prazo</label>
+<input class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none bg-surface-container-low" type="date" value="2023-10-28"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Projeto</label>
+<select class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none bg-surface-container-low">
+<option selected="">Fintech Hub</option>
+<option>Core Engine</option>
+<option>Design System</option>
+</select>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Descrição</label>
+<textarea class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none resize-none bg-surface-container-low" rows="3">End-to-end testing for the payment gateway using the new sandbox environment. Need to verify callback endpoints.</textarea>
+</div>
+<!-- Permanent Notes -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant uppercase">Observações permanentes</label>
+<textarea class="border border-outline-variant rounded-lg p-sm text-on-surface focus:border-primary outline-none resize-none bg-surface-container-low" placeholder="Observações permanentes da task..." rows="2"></textarea>
+</div>
+<!-- Save & Metadata Row -->
+<div class="flex justify-between items-center text-label-sm text-on-surface-variant border-b border-outline-variant pb-md">
+<div class="flex gap-md">
+<span>Criada: 25 de out. de 2023, 10:30</span>
+<span>Atualizada: Hoje, 09:15</span>
+<span>Total: 4h 12min</span>
+</div>
+<button class="bg-primary text-on-primary font-bold px-xl py-sm rounded-lg hover:opacity-90 transition-opacity">Salvar alterações</button>
+</div>
+<!-- Columns: Progress & Time -->
+<div class="grid grid-cols-2 gap-lg mt-md">
+<!-- Progress Section -->
+<div class="space-y-md">
+<h4 class="font-title-lg text-title-lg text-on-surface">Progresso</h4>
+<p class="text-label-sm text-on-surface-variant">Entradas rápidas do que avançou</p>
+<div class="bg-expanded-card-bg border border-outline-variant rounded-xl p-md h-[200px] flex flex-col">
+<div class="flex-grow overflow-y-auto space-y-sm">
+<div class="flex justify-between items-start border-b border-outline-variant pb-sm">
+<p class="text-body-md text-on-surface">Concluída configuração inicial do sandbox.</p>
+<span class="text-[10px] text-on-surface-variant">10:45</span>
+</div>
+<div class="flex justify-between items-start border-b border-outline-variant pb-sm">
+<p class="text-body-md text-on-surface">Mapeamento de rotas do gateway finalizado.</p>
+<span class="text-[10px] text-on-surface-variant">14:20</span>
+</div>
+</div>
+</div>
+<div class="flex gap-sm">
+<input class="flex-grow border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary outline-none bg-surface-container-low text-on-surface" placeholder="Ex.: endpoint finalizado, alinhamento" type="text"/>
+<button class="bg-tertiary text-on-tertiary font-bold px-lg py-sm rounded-lg hover:opacity-90 transition-opacity whitespace-nowrap">Registrar progresso</button>
+</div>
+</div>
+<!-- Time Management Section -->
+<div class="space-y-md">
+<h4 class="font-title-lg text-title-lg text-on-surface">Tempo</h4>
+<p class="text-label-sm text-on-surface-variant">Use timer ou lançamento manual</p>
+<div class="bg-expanded-card-bg border border-outline-variant rounded-xl p-md flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase">Total acumulado</p>
+<p class="text-display text-headline-lg text-on-surface">04h 12min</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">Status do timer</p>
+<p class="text-label-md text-error font-bold uppercase tracking-widest">Parado</p>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="flex-grow bg-primary text-on-primary font-bold py-sm rounded-lg flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span> Iniciar timer
+                            </button>
+<button class="flex-grow bg-tertiary text-on-tertiary font-bold py-sm rounded-lg flex items-center justify-center gap-sm opacity-50">
+<span class="material-symbols-outlined text-[18px]">stop</span> Parar timer
+                            </button>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-sm border border-outline-variant rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase">Início</p>
+<p class="text-label-md text-on-surface">26 de out, 09:00</p>
+</div>
+<div class="p-sm border border-outline-variant rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase">Fim</p>
+<p class="text-label-md text-on-surface">26 de out, 11:30</p>
+</div>
+</div>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary outline-none bg-surface-container-low text-on-surface" placeholder="Contexto opcional do tempo registrado" type="text"/>
+<button class="w-full bg-primary/10 border border-primary text-primary font-bold py-sm rounded-lg hover:bg-primary/20 transition-all">Registrar tempo manual</button>
+</div>
+</div>
+</div>
+<!-- Footer Note -->
+<div class="flex gap-sm pt-md">
+<input class="flex-grow border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary outline-none bg-surface-container-low text-on-surface" placeholder="Adicionar nota de contexto ou combinados" type="text"/>
+<button class="bg-tertiary text-on-tertiary font-bold px-lg py-sm rounded-lg hover:opacity-90 transition-opacity">Registrar nota</button>
+</div>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="grid grid-cols-12 items-center px-lg py-md bg-surface-container-high rounded-xl border border-outline-variant task-card-border border-l-primary hover:border-primary/50 transition-colors duration-200 group cursor-pointer">
+<div class="col-span-5 flex items-center gap-md">
+<div class="w-6 h-6 bg-primary-container text-on-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] font-bold">play_arrow</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-sm">
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Refactor UI Components</h4>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-xs py-0.5 rounded border border-primary/20">Working Now</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Converting legacy buttons to the new Design System tokens.</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md bg-secondary-container/20 text-on-secondary-container px-sm py-xs rounded">Design System</span>
+</div>
+<div class="col-span-2 flex items-center gap-xs font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span> Oct 30, 2023
+        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-xs px-sm py-xs bg-surface-variant text-on-surface-variant font-label-sm text-label-sm rounded uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Low
+            </span>
+</div>
+<div class="col-span-1 text-right">
+<div class="flex items-center justify-end gap-sm">
+<span class="font-label-md text-label-md text-primary font-mono tracking-tighter">00:45:12</span>
+<button class="p-xs text-primary hover:text-on-primary hover:bg-primary rounded-full transition-all">
+<span class="material-symbols-outlined">pause</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Summary (Bento Style Stats) -->
+<div class="mt-xl grid grid-cols-4 gap-lg">
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Tasks Completed</span>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-primary">24</span>
+<span class="font-label-md text-label-md text-tertiary">+12% vs last week</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Time Tracked</span>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-on-surface">32h</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Sprint total</span>
+</div>
+<div class="flex gap-1 h-1">
+<div class="bg-primary flex-grow rounded-full"></div>
+<div class="bg-secondary flex-grow rounded-full"></div>
+<div class="bg-tertiary flex-grow rounded-full"></div>
+<div class="bg-outline-variant flex-grow rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant flex flex-col gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Overdue Tasks</span>
+<div class="flex items-baseline gap-sm">
+<span class="font-display text-display text-error">03</span>
+<span class="font-label-md text-label-md text-error">Immediate action</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">High priority items are pending</p>
+</div>
+</div>
+<div class="bg-primary/5 p-lg rounded-xl border border-primary/20 flex flex-col justify-between">
+<div>
+<h5 class="font-title-lg text-title-lg text-primary">Team Velocity</h5>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Current sprint performance is above average.</p>
+</div>
+<div class="flex -space-x-2">
+<img alt="Team Member" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxS_C13pw1__xZGOSDqWQ0I0PjTnKeqo76kxSgK4c6M2M20mC4z_14HvjnuuH0GkuAHU0YVva7Iv1EsGGqrZzPrI_N3oABVE1LsoI4Ss8F27u9S_KGQlvCuJ-dsnyK25ry7ia1H0ppc4Co2X4AYCgr85IoMsKtuY9SvdsDfBAdhUJ534vCsMQHtGlhWHQLbX-Pv1m6H21yuz4FbCQ3_oqb5xpd1dM-9LQD0GJIJwwqVgOdvcvGGrIhe-4X9bbROfB3NXtdlCE97EiR"/>
+<img alt="Team Member" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBChuoSn9qvNHkCTrpnAW-EntWnOuGX-aT_zS5RUVBIO_kRqIZWffDrKHg84mJCD4HRZI9_8dn8P-MXtOcI4Hlm_JAacRGJ61F1trXQTp2-bYfivtv11lKkX4kQGyeNh7uIeEJhMRLFtcb42vULDOwQhVGo_5u_4LLGnxZBWdbvm5J8qeZKGWk2acaSadGpp8rbwZbx4S8w83OlCEWFQOtH3wxS0u6RytBD0I583jpzd_SppYB2qPzBg2JMUXkyEBg70hSM_H_iHOTP"/>
+<img alt="Team Member" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxfGr3yM6bS9FCESkNN6_HIZAEzdoItGsAuA0uXoJZD7gkMCPEAEBy07ay1Yo6ovc8Bm1SgkghuohV_xPLw_DSbDGZftubrMpT-IG2-xTphDTjGtLlTM8vqD_vhsbWg3Sg3GIwbH1BCoivv3t0eyzBThNufBlcZH6SmwMsZzRhnaPQiLhiMYKN4CVkHK3IRB6rsek-iqHHcjjoSwKsBU4Yg06gX6ujP7uPk1LZv0fIrh3PveLupk2G-6Be4FSQ2cBs-85ZbsZajcJ6"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-primary">+8</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 rounded-full bg-primary text-on-primary shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 z-50 group">
+<span class="material-symbols-outlined text-[32px]">add</span>
+<div class="absolute right-20 bg-surface-container-high border border-outline-variant px-md py-sm rounded-lg opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">
+<span class="font-label-md text-label-md text-on-surface">Quick Create Task</span>
+</div>
+</button>
+</body></html>

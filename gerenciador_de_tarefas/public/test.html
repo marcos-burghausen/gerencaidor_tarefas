@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test - Task List</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background: #1a1a1a;
+        color: #fff;
+      }
+      .task {
+        padding: 10px;
+        margin: 10px 0;
+        background: #2a2a2a;
+        border-radius: 5px;
+      }
+      #error {
+        color: red;
+        padding: 20px;
+        background: #500;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test - Task List</h1>
+    <div id="error" style="display: none"></div>
+    <div id="tasksList"></div>
+
+    <script>
+      console.log("=== TEST PAGE LOADED ===");
+
+      document.getElementById("tasksList").innerHTML =
+        '<p style="color: yellow;">⏳ Carregando tasks...</p>';
+
+      async function loadTasks() {
+        console.log("Step 1: Starting loadTasks function");
+
+        try {
+          console.log("Step 2: Fetching /api/bootstrap...");
+          const response = await fetch("/api/bootstrap");
+          console.log(
+            "Step 3: Response received:",
+            response.status,
+            response.statusText,
+          );
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          console.log("Step 4: Parsing JSON...");
+          const data = await response.json();
+          console.log("Step 5: Data parsed:", data);
+          console.log(
+            "Step 6: Number of tasks:",
+            data.tasks ? data.tasks.length : 0,
+          );
+
+          const tasksList = document.getElementById("tasksList");
+          console.log("Step 7: tasksList element:", tasksList);
+
+          const tasks = data.tasks || [];
+
+          if (tasks.length === 0) {
+            console.log("Step 8: No tasks found");
+            tasksList.innerHTML =
+              '<p style="color: orange;">❌ Nenhuma task encontrada no banco de dados.</p>';
+            return;
+          }
+
+          console.log("Step 9: Rendering tasks...");
+          tasksList.innerHTML = tasks
+            .map(
+              (task) => `
+                    <div class="task">
+                        <strong>${task.title}</strong><br>
+                        Status: ${task.status} | Prioridade: ${task.priority}<br>
+                        Projeto: ${task.projectName}
+                    </div>
+                `,
+            )
+            .join("");
+
+          console.log(
+            "Step 10: ✅ Successfully rendered",
+            tasks.length,
+            "tasks",
+          );
+        } catch (error) {
+          console.error("❌ ERROR in loadTasks:", error);
+          console.error("Error stack:", error.stack);
+          document.getElementById("error").style.display = "block";
+          document.getElementById("error").textContent =
+            "Erro: " +
+            error.message +
+            "\n\nVeja o console (F12) para mais detalhes.";
+          document.getElementById("tasksList").innerHTML =
+            '<p style="color: red;">Erro ao carregar tasks</p>';
+        }
+      }
+
+      console.log("=== CALLING loadTasks() ===");
+      loadTasks()
+        .then(() => {
+          console.log("=== loadTasks() COMPLETED ===");
+        })
+        .catch((err) => {
+          console.error("=== loadTasks() FAILED ===", err);
+        });
+    </script>
+  </body>
+</html>

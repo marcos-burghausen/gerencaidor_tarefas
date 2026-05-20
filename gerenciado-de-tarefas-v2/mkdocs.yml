@@ -1,0 +1,69 @@
+site_name: Task History Hub V2
+site_description: Documentacao oficial de desenvolvimento e operacao da V2
+site_author: Task History Hub Team
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Alternar para tema escuro
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/white-balance-sunny
+        name: Alternar para tema claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Inicio: index.md
+  - Comecando:
+      - Visao geral: getting-started/overview.md
+      - Instalacao do zero: getting-started/installation.md
+      - Primeira execucao: getting-started/first-run.md
+      - Configuracao: getting-started/configuration.md
+      - Troubleshooting: getting-started/troubleshooting.md
+  - Desenvolvimento:
+      - Status atual: development/status.md
+      - Roadmap: development/roadmap.md
+      - Padroes de desenvolvimento: development/standards.md
+      - Guia de prototipos UI: development/ui-prototypes-guide.md
+      - Fluxo de documentacao: development/documentation-workflow.md
+  - Funcionalidades:
+      - Visao funcional: features/overview.md
+      - Estado por modulo: features/modules.md
+      - Projetos: features/projects.md
+  - Referencia:
+      - Relacao V1 e V2: reference/v1-reference.md
+      - Decisoes tecnicas atuais: reference/technical-decisions.md

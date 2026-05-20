@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste - Barra de Horas</title>
+    <style>
+      :root {
+        --work-hours-worked: #10b981;
+        --work-hours-not-worked: #1f2937;
+      }
+      body {
+        background: #0d1117;
+        color: #c9d1d9;
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .work-hours-bars {
+        display: grid;
+        grid-template-columns: repeat(24, 1fr);
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .work-hour-segment {
+        height: 48px;
+        background: var(--work-hours-not-worked);
+        border-radius: 4px;
+        cursor: pointer;
+        position: relative;
+      }
+      .work-hour-segment.worked {
+        background: var(--work-hours-worked);
+      }
+      .work-hours-labels {
+        display: grid;
+        grid-template-columns: repeat(24, 1fr);
+        gap: 4px;
+        font-size: 10px;
+        text-align: center;
+        color: #8b949e;
+      }
+      .info {
+        margin-top: 20px;
+        padding: 10px;
+        background: #161b22;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔍 Teste - Barra de Horas Trabalhadas</h1>
+
+    <h2>Dados da API:</h2>
+    <pre id="apiData">Carregando...</pre>
+
+    <h2>Barra Visual:</h2>
+    <div id="workHoursBar"></div>
+
+    <div class="info">
+      <h3>Legenda:</h3>
+      <p>🟩 Verde completo = 60 minutos trabalhados</p>
+      <p>🟩/⬛ Gradiente = Minutos parciais trabalhados</p>
+      <p>⬛ Cinza = Sem trabalho registrado</p>
+    </div>
+
+    <script>
+      async function loadTest() {
+        try {
+          const today = new Date().toISOString().slice(0, 10);
+          const response = await fetch(`/api/work-hours/${today}`);
+          const data = await response.json();
+
+          document.getElementById("apiData").textContent = JSON.stringify(
+            data,
+            null,
+            2,
+          );
+
+          const hourlyMinutes = data.hourlyMinutes || new Array(24).fill(0);
+          const segments = [];
+          const labels = [];
+
+          console.log("Dados recebidos:", data);
+
+          for (let i = 0; i < 24; i++) {
+            const minutesWorked = hourlyMinutes[i] || 0;
+            const percentWorked = Math.min(100, (minutesWorked / 60) * 100);
+            const isWorked = percentWorked >= 99;
+            const isPartial = percentWorked > 0 && percentWorked < 99;
+
+            console.log(
+              `Hora ${i}: ${minutesWorked}min (${percentWorked.toFixed(1)}%) - worked: ${isWorked}, partial: ${isPartial}`,
+            );
+
+            let styleAttr = "";
+            let bgStyle = "";
+
+            if (isWorked) {
+              bgStyle = "background: var(--work-hours-worked);";
+            } else if (isPartial) {
+              bgStyle = `background: linear-gradient(to top, var(--work-hours-worked) 0%, var(--work-hours-worked) ${percentWorked}%, var(--work-hours-not-worked) ${percentWorked}%, var(--work-hours-not-worked) 100%);`;
+            } else {
+              bgStyle = "background: var(--work-hours-not-worked);";
+            }
+
+            styleAttr = `style="${bgStyle}"`;
+
+            segments.push(`
+                        <div class="work-hour-segment ${isWorked ? "worked" : ""} ${isPartial ? "partial" : ""}" 
+                             title="${i}h - ${i + 1}h: ${Math.round(minutesWorked)}min"
+                             ${styleAttr}>
+                        </div>
+                    `);
+
+            labels.push(`<span class="work-hour-label">${i}</span>`);
+          }
+
+          document.getElementById("workHoursBar").innerHTML = `
+                    <div class="work-hours-bars">${segments.join("")}</div>
+                    <div class="work-hours-labels">${labels.join("")}</div>
+                `;
+
+          console.log("✅ Barra renderizada com sucesso");
+        } catch (error) {
+          console.error("Erro:", error);
+          document.getElementById("apiData").textContent =
+            "ERRO: " + error.message;
+        }
+      }
+
+      loadTest();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Base de Consulta - Task History Hub</title>
+    <!-- Inter font for Notion aesthetic -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              notion: {
+                bg: "#191919",
+                sidebar: "#131313",
+                hover: "#2c2c2c",
+                border: "#373737",
+                text: "#ffffff",
+                textDim: "#9b9b9b",
+                blue: "#2383e2",
+              },
+              surface: "#131313",
+              "surface-dim": "#131313",
+              "surface-bright": "#393939",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              notion: "4px",
+            },
+          },
+        },
+      };
+    </script>
+    <style data-purpose="custom-notion-styles">
+      body {
+        background-color: #191919;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+      }
+      /* Custom scrollbar for Notion feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #373737;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #474747;
+      }
+      .notion-table-cell {
+        border-right: 1px solid #373737;
+        border-bottom: 1px solid #373737;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .notion-badge {
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex h-screen overflow-hidden">
+    <!-- BEGIN: LeftSidebar -->
+    <aside
+      class="w-60 bg-notion-sidebar flex flex-col border-r border-notion-border shrink-0"
+      data-purpose="primary-sidebar"
+    >
+      <!-- Workspace Switcher -->
+      <div
+        class="p-3 flex items-center justify-between hover:bg-notion-hover cursor-pointer group"
+        title="Ir para o Dashboard Principal"
+      >
+        <div class="flex items-center gap-2">
+          <img
+            src="{{DATA:IMAGE:IMAGE_38}}"
+            alt="Task History Hub Logo"
+            class="w-6 h-6 rounded object-contain"
+          />
+          <span class="text-sm font-medium truncate">Task History Hub</span>
+        </div>
+        <svg
+          class="w-4 h-4 text-notion-textDim group-hover:text-white"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M19 9l-7 7-7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          ></path>
+        </svg>
+      </div>
+      <!-- Quick Links -->
+      <nav class="mt-2 px-2 text-notion-textDim text-sm font-medium">
+        <div
+          class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer text-white font-medium"
+        >
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span class="">Voltar ao Hub</span>
+        </div>
+        <div
+          class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+          <span class="">Pesquisar</span>
+        </div>
+        <div
+          class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+          <span class="">Atualizações</span>
+        </div>
+        <div
+          class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+            <path
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+          <span class="">Configurações</span>
+        </div>
+      </nav>
+      <!-- Pages List -->
+      <div class="mt-6 flex-1 overflow-y-auto px-2">
+        <p
+          class="text-[11px] font-bold text-notion-textDim px-2 mb-2 uppercase tracking-wider"
+        >
+          Favoritos
+        </p>
+        <div class="space-y-0.5 text-sm">
+          <div
+            class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer group"
+          >
+            <span class="">📓</span>
+            <span class="truncate">Diário</span>
+          </div>
+          <div
+            class="flex items-center gap-2 p-1.5 bg-notion-hover rounded cursor-pointer group"
+          >
+            <span class="">✏️</span>
+            <span class="truncate font-medium">Estudos PHP</span>
+          </div>
+        </div>
+        <p
+          class="text-[11px] font-bold text-notion-textDim px-2 mt-6 mb-2 uppercase tracking-wider"
+        >
+          Privado
+        </p>
+        <div class="space-y-0.5 text-sm">
+          <div
+            class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer group"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-notion-textDim"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 5l7 7-7 7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            <span class="">🔥</span>
+            <span class="truncate">LARAVEL</span>
+          </div>
+          <div
+            class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer group"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-notion-textDim"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 5l7 7-7 7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            <span class="">📕</span>
+            <span class="truncate">Lista de leituras</span>
+          </div>
+          <div
+            class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer text-notion-textDim italic"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 4v16m8-8H4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            <span class="">Nova página</span>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Actions -->
+      <div
+        class="p-2 border-t border-notion-border space-y-0.5 text-sm text-notion-textDim"
+      >
+        <div
+          class="flex items-center gap-2 p-1.5 hover:bg-notion-hover rounded cursor-pointer"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+          <span class="">Lixeira</span>
+        </div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+    <!-- BEGIN: MainContent -->
+    <main
+      class="flex-1 flex flex-col bg-notion-bg overflow-y-auto relative"
+      data-purpose="content-area"
+    >
+      <!-- Top Navigation Bar -->
+      <header
+        class="h-11 flex items-center justify-between px-4 sticky top-0 bg-notion-bg z-10"
+      >
+        <nav class="flex items-center gap-2 text-sm">
+          <div class="flex items-center gap-1.5 text-notion-textDim">
+            <span
+              class="hover:bg-notion-hover px-1.5 py-0.5 rounded cursor-pointer"
+              >Base de Consulta</span
+            >
+            <span class="">/</span>
+            <span
+              class="text-white font-medium hover:bg-notion-hover px-1.5 py-0.5 rounded cursor-pointer"
+              >Estudos PHP</span
+            >
+          </div>
+        </nav>
+        <div class="flex items-center gap-3 text-notion-textDim text-sm">
+          <span class="hover:bg-notion-hover px-2 py-1 rounded cursor-pointer"
+            >Compartilhar</span
+          >
+          <svg
+            class="w-5 h-5 hover:bg-notion-hover p-1 rounded cursor-pointer"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+          <svg
+            class="w-5 h-5 hover:bg-notion-hover p-1 rounded cursor-pointer"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M5 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+        </div>
+      </header>
+      <!-- Page Cover -->
+      <div
+        class="h-40 w-full overflow-hidden bg-gradient-to-r from-slate-900 to-slate-700 relative"
+      >
+        <img
+          alt="Cover"
+          class="w-full h-full object-cover opacity-50"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1jiO-nu36lQzBevDBVps_M_mngCoRsb5rJHb3DjZUfDzdXjQ3RgSHbK7B4onUb3GeFyO061O-eLdvlJoopvcSLlw3vVHtgo2mD4gUPZQoY00NxGHHdS8auQdmM5Nq4yBtJtz1cNIorjvxZjcCmWRM2N4rkha-5_fN6zwh89LjEq3pwVXNIgXA0piBCUbThMJrVLEEZTwtICl7R_2hQvFGoKYvSVm_7jC_937kx0RF-z2KMJ59WXiDZNS2yBt0OykMdM6gbRmJPkXl"
+        />
+      </div>
+      <!-- Page Content Container -->
+      <div class="max-w-6xl w-full mx-auto px-12 pb-20 -mt-10 relative z-20">
+        <!-- Page Icon & Title -->
+        <div class="group relative">
+          <div class="text-7xl mb-4">✏️</div>
+          <h1 class="text-4xl font-bold mb-2">Estudos PHP</h1>
+          <p class="text-notion-textDim text-sm mb-8">
+            Repositório de anotações, cursos e snippets de código para
+            aprimoramento em PHP Moderno.
+          </p>
+        </div>
+        <!-- BEGIN: ViewTabs -->
+        <div class="flex items-center border-b border-notion-border mb-6">
+          <button
+            class="px-3 py-2 text-sm font-medium border-b-2 border-white text-white flex items-center gap-2"
+            id="tab-table"
+            onclick="switchView('table')"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            Todos os registros
+          </button>
+          <button
+            class="px-3 py-2 text-sm font-medium border-b-2 border-transparent text-notion-textDim hover:bg-notion-hover flex items-center gap-2"
+            id="tab-board"
+            onclick="switchView('board')"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            Quadro de Status
+          </button>
+          <div class="ml-auto flex items-center gap-2">
+            <div
+              class="flex items-center gap-1 text-notion-textDim text-sm hover:bg-notion-hover px-2 py-1 rounded cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                ></path>
+              </svg>
+              <span class="">Ordenar</span>
+            </div>
+            <div
+              class="flex items-center gap-1 text-notion-textDim text-sm hover:bg-notion-hover px-2 py-1 rounded cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                ></path>
+              </svg>
+              <span class="">Filtrar</span>
+            </div>
+            <button
+              class="bg-notion-blue hover:opacity-90 text-white text-sm px-3 py-1 rounded-sm font-medium flex items-center gap-1"
+            >
+              <span class="">Novo</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 9l-7 7-7-7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- END: ViewTabs -->
+        <!-- BEGIN: TableViewSection -->
+        <section class="block" data-purpose="table-view" id="view-table">
+          <div
+            class="w-full overflow-x-auto border-t border-l border-notion-border"
+          >
+            <table class="w-full border-collapse">
+              <thead>
+                <tr
+                  class="bg-transparent text-notion-textDim text-[12px] uppercase font-semibold"
+                >
+                  <th class="notion-table-cell text-left w-1/3">Nome</th>
+                  <th class="notion-table-cell text-left">Status</th>
+                  <th class="notion-table-cell text-left">Tipo</th>
+                  <th class="notion-table-cell text-left">Criado em</th>
+                  <th class="notion-table-cell text-left w-10">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 4v16m8-8H4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      ></path>
+                    </svg>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hover:bg-notion-hover group cursor-pointer">
+                  <td class="notion-table-cell flex items-center gap-2">
+                    <span class="">🇺🇸</span>
+                    <span class="">The Apportionment Problem</span>
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-yellow-900/40 text-yellow-500"
+                      >Não iniciado</span
+                    >
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-blue-900/40 text-blue-400"
+                      >Seminário</span
+                    >
+                  </td>
+                  <td class="notion-table-cell text-notion-textDim">
+                    January 9, 2024
+                  </td>
+                  <td class="notion-table-cell"></td>
+                </tr>
+                <tr class="hover:bg-notion-hover group cursor-pointer">
+                  <td class="notion-table-cell flex items-center gap-2">
+                    <span class="">🎨</span>
+                    <span class="">Baroque Forms: Kandinsky</span>
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-green-900/40 text-green-500"
+                      >Concluído</span
+                    >
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-purple-900/40 text-purple-400"
+                      >Leitura</span
+                    >
+                  </td>
+                  <td class="notion-table-cell text-notion-textDim">
+                    January 9, 2024
+                  </td>
+                  <td class="notion-table-cell"></td>
+                </tr>
+                <tr class="hover:bg-notion-hover group cursor-pointer">
+                  <td class="notion-table-cell flex items-center gap-2">
+                    <span class="">💬</span>
+                    <span class="">Kazuo Ishiguro: Discussion</span>
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-blue-900/40 text-blue-400"
+                      >Em andamento</span
+                    >
+                  </td>
+                  <td class="notion-table-cell">
+                    <span class="notion-badge bg-orange-900/40 text-orange-400"
+                      >Grupo de Estudo</span
+                    >
+                  </td>
+                  <td class="notion-table-cell text-notion-textDim">
+                    January 9, 2024
+                  </td>
+                  <td class="notion-table-cell"></td>
+                </tr>
+                <!-- Empty New Row -->
+                <tr
+                  class="hover:bg-notion-hover group cursor-pointer text-notion-textDim"
+                >
+                  <td class="notion-table-cell" colspan="5">+ Novo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 text-xs text-notion-textDim">COUNT: 3</div>
+        </section>
+        <!-- END: TableViewSection -->
+        <!-- BEGIN: BoardViewSection (Hidden by default via JS toggle logic) -->
+        <section class="hidden" data-purpose="board-view" id="view-board">
+          <div class="grid grid-cols-3 gap-4 h-full items-start">
+            <!-- Col 1: To Do -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-2">
+                <div class="flex items-center gap-2">
+                  <span class="notion-badge bg-red-900/30 text-red-400"
+                    >To Do</span
+                  >
+                  <span class="text-notion-textDim text-sm font-medium">1</span>
+                </div>
+                <div class="flex gap-1 text-notion-textDim">
+                  <svg
+                    class="w-4 h-4 hover:text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M5 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    ></path>
+                  </svg>
+                  <svg
+                    class="w-4 h-4 hover:text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 4v16m8-8H4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div
+                class="bg-notion-sidebar border border-notion-border rounded-lg p-4 shadow-sm hover:bg-notion-hover cursor-pointer group"
+              >
+                <h3 class="text-sm font-medium mb-2">
+                  The Apportionment Problem
+                </h3>
+                <div class="flex gap-1.5 flex-wrap">
+                  <span class="notion-badge bg-blue-900/40 text-blue-400"
+                    >Seminário</span
+                  >
+                </div>
+              </div>
+              <button
+                class="w-full text-left px-2 py-1.5 text-sm text-notion-textDim hover:bg-notion-hover rounded flex items-center gap-1"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 4v16m8-8H4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+                Novo
+              </button>
+            </div>
+            <!-- Col 2: In Progress -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-2">
+                <div class="flex items-center gap-2">
+                  <span class="notion-badge bg-blue-900/30 text-blue-400"
+                    >In Progress</span
+                  >
+                  <span class="text-notion-textDim text-sm font-medium">1</span>
+                </div>
+              </div>
+              <div
+                class="bg-notion-sidebar border border-notion-border rounded-lg p-4 shadow-sm hover:bg-notion-hover cursor-pointer"
+              >
+                <h3 class="text-sm font-medium mb-2">
+                  Kazuo Ishiguro: Discussion
+                </h3>
+                <div class="flex gap-1.5">
+                  <span class="notion-badge bg-orange-900/40 text-orange-400"
+                    >Grupo de Estudo</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Col 3: Done -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-2">
+                <div class="flex items-center gap-2">
+                  <span class="notion-badge bg-green-900/30 text-green-400"
+                    >Done</span
+                  >
+                  <span class="text-notion-textDim text-sm font-medium">1</span>
+                </div>
+              </div>
+              <div
+                class="bg-notion-sidebar border border-notion-border rounded-lg p-4 shadow-sm hover:bg-notion-hover cursor-pointer"
+              >
+                <h3 class="text-sm font-medium mb-2">
+                  Baroque Forms: Kandinsky
+                </h3>
+                <div class="flex gap-1.5">
+                  <span class="notion-badge bg-purple-900/40 text-purple-400"
+                    >Leitura</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- END: BoardViewSection -->
+        <!-- BEGIN: ContentEditorSection -->
+        <section
+          class="mt-12 pt-8 border-t border-notion-border"
+          data-purpose="document-view"
+        >
+          <div
+            class="flex items-center gap-2 mb-8 group cursor-pointer hover:bg-notion-hover p-2 -ml-2 rounded"
+          >
+            <svg
+              class="w-4 h-4 text-notion-textDim"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+            <span class="font-bold text-lg"
+              >Configurações de ambiente (PHPUnit)</span
+            >
+          </div>
+          <div class="space-y-6 text-notion-textDim">
+            <div class="flex gap-4">
+              <div class="w-32 flex-shrink-0 text-sm">Criado em</div>
+              <div class="text-sm text-white">May 15, 2026 11:42 PM</div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-32 flex-shrink-0 text-sm">Tags</div>
+              <div class="flex gap-2">
+                <span class="notion-badge bg-pink-900/30 text-pink-400"
+                  >Documentação</span
+                >
+                <span class="notion-badge bg-indigo-900/30 text-indigo-400"
+                  >Backend</span
+                >
+              </div>
+            </div>
+            <div class="mt-10">
+              <p class="text-white mb-4">
+                Para configurar o ambiente de testes com PHPUnit no Laravel,
+                utilize o comando abaixo para gerar o arquivo de configuração
+                inicial:
+              </p>
+              <!-- Code Block Component -->
+              <div
+                class="bg-black/40 rounded-notion p-5 border border-notion-border font-mono text-sm overflow-x-auto text-yellow-200"
+              >
+                <pre><code>$response = $this-&gt;postJson('/api/create', [
+    'name' =&gt; 'João',
+    'email' =&gt; 'joao@example.com',
+    'password' =&gt; 'Teste123@'
+]);
+
+$response-&gt;assertStatus(201);</code></pre>
+              </div>
+            </div>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-start gap-2 cursor-pointer group">
+                <svg
+                  class="w-4 h-4 mt-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M9 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+                <span class="text-white font-medium"
+                  >Instalação de Dependências</span
+                >
+              </div>
+              <div class="flex items-start gap-2 cursor-pointer group">
+                <svg
+                  class="w-4 h-4 mt-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M9 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+                <span class="text-white font-medium"
+                  >Variáveis de Ambiente (.env.testing)</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- END: ContentEditorSection -->
+      </div>
+    </main>
+    <!-- END: MainContent -->
+    <!-- BEGIN: InteractiveScripts -->
+    <script data-purpose="view-switching">
+      function switchView(view) {
+        const tableBtn = document.getElementById("tab-table");
+        const boardBtn = document.getElementById("tab-board");
+        const tableView = document.getElementById("view-table");
+        const boardView = document.getElementById("view-board");
+
+        if (view === "table") {
+          tableView.classList.remove("hidden");
+          boardView.classList.add("hidden");
+
+          tableBtn.classList.remove(
+            "border-transparent",
+            "text-notion-textDim",
+          );
+          tableBtn.classList.add("border-white", "text-white");
+
+          boardBtn.classList.add("border-transparent", "text-notion-textDim");
+          boardBtn.classList.remove("border-white", "text-white");
+        } else {
+          tableView.classList.add("hidden");
+          boardView.classList.remove("hidden");
+
+          boardBtn.classList.remove(
+            "border-transparent",
+            "text-notion-textDim",
+          );
+          boardBtn.classList.add("border-white", "text-white");
+
+          tableBtn.classList.add("border-transparent", "text-notion-textDim");
+          tableBtn.classList.remove("border-white", "text-white");
+        }
+      }
+    </script>
+    <!-- END: InteractiveScripts -->
+  </body>
+</html>

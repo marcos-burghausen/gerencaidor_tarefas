@@ -1,0 +1,17 @@
+{
+    "name": "task-history-hub",
+    "version": "1.0.0",
+    "description": "Self-hosted task tracker with detailed activity history for feedback cycles.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "@highlightjs/cdn-assets": "^11.11.1",
+        "better-sqlite3": "^11.10.0",
+        "dompurify": "^3.4.1",
+        "express": "^4.21.2",
+        "highlight.js": "^11.11.1",
+        "quill": "^2.0.3"
+    }
+}

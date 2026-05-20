@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task History Hub - Nova Task</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#c4abff",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "surface": "#131313",
+                    "outline": "#8c909f",
+                    "inverse-primary": "#005ac2",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary": "#002e6a",
+                    "surface-container": "#20201f",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#424754",
+                    "on-secondary": "#3c0091",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-surface-variant": "#c2c6d6",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-low": "#1c1b1b",
+                    "on-tertiary-container": "#00311f",
+                    "tertiary": "#4edea3",
+                    "surface-tint": "#adc6ff",
+                    "on-secondary-fixed": "#23005c",
+                    "primary-container": "#4d8eff",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-container": "#00285d",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "surface-dim": "#131313",
+                    "surface-variant": "#353535",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "tertiary-container": "#00a572",
+                    "secondary-fixed": "#e9ddff",
+                    "secondary": "#d0bcff",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-tertiary": "#003824",
+                    "on-primary-fixed": "#001a42",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#353535",
+                    "background": "#131313",
+                    "primary": "#adc6ff",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-container": "#571bc1",
+                    "inverse-on-surface": "#313030",
+                    "on-background": "#e5e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "margin-desktop": "32px",
+                    "lg": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(63, 63, 70, 0.5);
+        }
+        input::placeholder, textarea::placeholder {
+            color: #8c909f;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238c909f'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation Placeholder (TopAppBar context) -->
+<header class="fixed top-0 left-0 right-0 h-16 flex justify-between items-center px-lg w-full z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-title-lg text-title-lg font-black text-on-surface">Task History Hub</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">timer</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a person in a corporate setting, soft studio lighting emphasizing high-output productivity. The person has a focused and calm expression, perfectly aligned with a professional task-management ecosystem. The background is a minimalist, softly blurred modern office interior with deep dark tones and subtle lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl_razPRGPz0Y7fJhYRg8JyMdam1tWyZNXXgKbEFh3RiCmUBp4jN0EljUkOMA1hjFy3vZfCLzT0oFOZJ_XBVXBlZ_QP4BmTEZYKMjPkjJQcgWjhtBsUAGXejp8-TEyW_l2qj0azu_sjrw6hUzQtT9UWFMi4XsFmSvHZCn0DnSqgstc9s2gr2imkHp-6HE4RD3FuHLAO759XNq98N8CUYTIzUXRpdS30VcoxsejKFgYWLvkuskpMegzrGcVlkzG5GiIzWvaXu-C-UKo"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Placeholder (SideNavBar context) -->
+<aside class="fixed left-0 top-0 h-screen w-[250px] bg-surface-container-low border-r border-outline-variant flex flex-col py-lg px-md hidden md:flex">
+<div class="mb-xl px-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary">Task History Hub</span>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-60">Productivity Suite</p>
+</div>
+<nav class="flex-1 space-y-base">
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex items-center gap-md p-sm text-primary font-bold border-r-2 border-primary bg-primary/5 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</div>
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</div>
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md text-label-md">Worked Hours</span>
+</div>
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-md text-label-md">Knowledge Base</span>
+</div>
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+</nav>
+<div class="mt-auto">
+<div class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:pl-[250px] pt-16 min-h-screen flex items-center justify-center p-md">
+<!-- Modal Container (Simulating Image Layout) -->
+<div class="w-full max-w-2xl bg-surface-container-highest border border-outline-variant rounded-xl p-xl shadow-2xl">
+<div class="mb-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest opacity-60">NOVA TASK</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-base font-bold">Registrar trabalho</h1>
+</div>
+<form class="space-y-md">
+<!-- Project Selector (Rotina) -->
+<div>
+<select class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none">
+<option disabled="" selected="" value="">Rotina</option>
+<option>Operacional</option>
+<option>Gestão</option>
+<option>Desenvolvimento</option>
+</select>
+</div>
+<!-- Title Input -->
+<div>
+<input class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Título da task" type="text"/>
+</div>
+<!-- Textarea: Context -->
+<div>
+<textarea class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none resize-none" placeholder="Contexto, combinados, links, observacoes" rows="4"></textarea>
+</div>
+<!-- Textarea: Permanent Notes -->
+<div>
+<textarea class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none resize-none" placeholder="Observacoes permanentes da task, acordos e pontos de atencao" rows="4"></textarea>
+</div>
+<!-- Bottom Row Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Status Dropdown -->
+<div>
+<select class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none">
+<option>A fazer</option>
+<option>Em andamento</option>
+<option>Concluído</option>
+</select>
+</div>
+<!-- Priority Dropdown -->
+<div>
+<select class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none">
+<option>Baixa</option>
+<option selected="">Media</option>
+<option>Alta</option>
+<option>Urgente</option>
+</select>
+</div>
+<!-- Date Picker -->
+<div class="relative">
+<input class="w-full bg-background border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="dd/mm/aaaa" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-body-md">calendar_month</span>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-lg">
+<button class="w-full bg-primary-container hover:bg-primary-container/90 active:scale-[0.98] transition-all py-md rounded-lg font-bold text-on-primary-container text-body-lg shadow-lg" type="submit">
+                        Criar task
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Contextual FAB (Hidden as per hierarchy rules on this detail-oriented view) -->
+</body></html>

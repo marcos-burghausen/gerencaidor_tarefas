@@ -1,0 +1,3963 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sistema de rastreamento de tarefas e horas trabalhadas">
+      
+      
+        <meta name="author" content="Task History Hub Team">
+      
+      
+      
+        <link rel="prev" href="../overview/">
+      
+      
+        <link rel="next" href="../projects/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Gerenciamento de Tasks - Task History Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gerenciamento-de-tasks" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Task History Hub" class="md-header__button md-logo" aria-label="Task History Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Task History Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Gerenciamento de Tasks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="teal"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="teal"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+  Guia de Início
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+  Funcionalidades
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/reference/" class="md-tabs__link">
+          
+  
+  
+  API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/architecture/" class="md-tabs__link">
+          
+  
+  
+  Desenvolvimento
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Task History Hub" class="md-nav__button md-logo" aria-label="Task History Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Task History Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de Início
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guia de Início
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeira Execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funcionalidades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Funcionalidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão Geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gerenciamento de Tasks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gerenciamento de Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Visão Geral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criando-uma-nova-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ➕ Criando uma Nova Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="➕ Criando uma Nova Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formulario-de-criacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulário de Criação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formulário de Criação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campos-do-formulario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campos do Formulário
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-de-criacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de Criação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validações
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estrutura-do-card-de-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Estrutura do Card de Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📊 Estrutura do Card de Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#visualizacao-recolhida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização Recolhida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualizacao-expandida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização Expandida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editando-uma-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✏️ Editando uma Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✏️ Editando uma Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campos-editaveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campos Editáveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-salvar-mudancas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como Salvar Mudanças
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mudancas-que-geram-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudanças que Geram Histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-da-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏷️ Status da Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏷️ Status da Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opcoes-disponiveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opções Disponíveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-sugerido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Sugerido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prioridade-da-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Prioridade da Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Prioridade da Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#niveis-de-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Níveis de Prioridade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boas-praticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boas Práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Prioridade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vinculacao-com-projetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📁 Vinculação com Projetos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📁 Vinculação com Projetos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#importancia-do-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importância do Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mudando-de-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudando de Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prazo-due-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📅 Prazo (Due Date)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📅 Prazo (Due Date)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurando-prazo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurando Prazo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prazo-vencido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prazo Vencido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removendo-prazo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removendo Prazo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descricao-e-observacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Descrição e Observações
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📝 Descrição e Observações">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diferenca-entre-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferença Entre Campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-pratico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo Prático
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buscando-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Buscando Tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔍 Buscando Tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campo-de-busca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campo de Busca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#busca-case-insensitive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Busca Case-Insensitive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinando-busca-com-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combinando Busca com Filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progresso-e-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Progresso e Notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📊 Progresso e Notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registrando-progresso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrando Progresso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrando-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrando Notas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diferenca-progresso-vs-nota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferença: Progresso vs Nota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rastreamento-de-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ Rastreamento de Tempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ Rastreamento de Tempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resumo-rapido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumo Rápido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metricas-e-estatisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📈 Métricas e Estatísticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 Métricas e Estatísticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cards-de-resumo-topo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cards de Resumo (Topo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline-de-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline de Atividades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boas-praticas_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Boas Práticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Boas Práticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#do-faca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ DO - Faça
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dont-evite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ DON'T - Evite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflows-sugeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Workflows Sugeridos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 Workflows Sugeridos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-diario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Diário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-semanal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Semanal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dicas-avancadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Dicas Avançadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Dicas Avançadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atalhos-visuais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atalhos Visuais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organização
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relatorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relatórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proximos-passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Próximos Passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../time-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controle de Tempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../work-hours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horas Trabalhadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de Consulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatórios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desenvolvimento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Desenvolvimento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migração V1 → V2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migração V1 → V2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/RESUMO_EXECUTIVO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumo Executivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/00-OVERVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão Geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/01-SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/02-DATABASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banco de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/03-BACKEND-CORE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/04-AUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/05-API-PROJECTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/06-API-TASKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/07-TIMER-SYSTEM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timer System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/08-WORK-HOURS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work Hours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/09-WEBSOCKET/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/11-FRONTEND-SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/12-COMPONENTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/13-STATE-MANAGEMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/14-FEATURES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/15-TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/16-DOCKER/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/17-CI-CD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI-CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/18-MONITORING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/19-DEPLOYMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/20-FINAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/FEATURES_PROFISSIONAIS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features Profissionais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/PROMPT_DESIGN_FRONTEND/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Design Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/prototipo_ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protótipo UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📋 Visão Geral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criando-uma-nova-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ➕ Criando uma Nova Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="➕ Criando uma Nova Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formulario-de-criacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulário de Criação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formulário de Criação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campos-do-formulario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campos do Formulário
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-de-criacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de Criação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validações
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estrutura-do-card-de-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Estrutura do Card de Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📊 Estrutura do Card de Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#visualizacao-recolhida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização Recolhida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visualizacao-expandida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualização Expandida
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editando-uma-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✏️ Editando uma Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✏️ Editando uma Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campos-editaveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campos Editáveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-salvar-mudancas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como Salvar Mudanças
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mudancas-que-geram-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudanças que Geram Histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-da-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏷️ Status da Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏷️ Status da Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opcoes-disponiveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opções Disponíveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-sugerido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Sugerido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prioridade-da-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Prioridade da Task
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Prioridade da Task">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#niveis-de-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Níveis de Prioridade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boas-praticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boas Práticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Prioridade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vinculacao-com-projetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📁 Vinculação com Projetos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📁 Vinculação com Projetos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#importancia-do-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importância do Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mudando-de-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudando de Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtrar-por-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrar por Projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prazo-due-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📅 Prazo (Due Date)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📅 Prazo (Due Date)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configurando-prazo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurando Prazo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prazo-vencido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prazo Vencido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removendo-prazo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removendo Prazo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descricao-e-observacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Descrição e Observações
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📝 Descrição e Observações">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diferenca-entre-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferença Entre Campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-pratico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo Prático
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buscando-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Buscando Tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔍 Buscando Tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#campo-de-busca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campo de Busca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#busca-case-insensitive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Busca Case-Insensitive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinando-busca-com-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combinando Busca com Filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progresso-e-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Progresso e Notas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📊 Progresso e Notas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registrando-progresso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrando Progresso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrando-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrando Notas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diferenca-progresso-vs-nota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferença: Progresso vs Nota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rastreamento-de-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ Rastreamento de Tempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ Rastreamento de Tempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resumo-rapido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumo Rápido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metricas-e-estatisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📈 Métricas e Estatísticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 Métricas e Estatísticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cards-de-resumo-topo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cards de Resumo (Topo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline-de-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline de Atividades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boas-praticas_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Boas Práticas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Boas Práticas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#do-faca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ DO - Faça
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dont-evite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ DON'T - Evite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflows-sugeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Workflows Sugeridos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 Workflows Sugeridos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-diario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Diário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-semanal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow Semanal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dicas-avancadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Dicas Avançadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💡 Dicas Avançadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atalhos-visuais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atalhos Visuais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organização
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relatorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relatórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proximos-passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 Próximos Passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gerenciamento-de-tasks">Gerenciamento de Tasks<a class="headerlink" href="#gerenciamento-de-tasks" title="Permanent link">&para;</a></h1>
+<p>Guia completo sobre criação, edição e gerenciamento de tasks no Task History Hub.</p>
+<h2 id="visao-geral">📋 Visão Geral<a class="headerlink" href="#visao-geral" title="Permanent link">&para;</a></h2>
+<p>Tasks (tarefas) são o coração do sistema. Cada task representa uma unidade de trabalho com:</p>
+<ul>
+<li>✅ Título e descrição</li>
+<li>🏷️ Status e prioridade</li>
+<li>📅 Prazo (due date)</li>
+<li>📁 Vínculo com projeto</li>
+<li>⏱️ Rastreamento de tempo</li>
+<li>📝 Notas e progressos</li>
+<li>📜 Histórico completo de mudanças</li>
+</ul>
+<h2 id="criando-uma-nova-task">➕ Criando uma Nova Task<a class="headerlink" href="#criando-uma-nova-task" title="Permanent link">&para;</a></h2>
+<h3 id="formulario-de-criacao">Formulário de Criação<a class="headerlink" href="#formulario-de-criacao" title="Permanent link">&para;</a></h3>
+<p>Localizado na seção <strong>"Registrar trabalho"</strong>, lado direito da interface.</p>
+<h4 id="campos-do-formulario">Campos do Formulário<a class="headerlink" href="#campos-do-formulario" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatório</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Projeto</strong></td>
+<td>Select</td>
+<td>✅ Sim</td>
+<td>Projeto ao qual a task pertence</td>
+</tr>
+<tr>
+<td><strong>Título</strong></td>
+<td>Texto</td>
+<td>✅ Sim</td>
+<td>Nome curto e descritivo da task</td>
+</tr>
+<tr>
+<td><strong>Contexto</strong></td>
+<td>Textarea</td>
+<td>❌ Não</td>
+<td>Detalhes, links, combinados, observações</td>
+</tr>
+<tr>
+<td><strong>Observações permanentes</strong></td>
+<td>Textarea</td>
+<td>❌ Não</td>
+<td>Acordos e pontos de atenção que não mudam</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Select</td>
+<td>✅ Sim</td>
+<td>A fazer, Em andamento, ou Concluída</td>
+</tr>
+<tr>
+<td><strong>Prioridade</strong></td>
+<td>Select</td>
+<td>✅ Sim</td>
+<td>Baixa, Média, Alta, ou Crítica</td>
+</tr>
+<tr>
+<td><strong>Prazo</strong></td>
+<td>Date</td>
+<td>❌ Não</td>
+<td>Data limite para conclusão</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exemplo-de-criacao">Exemplo de Criação<a class="headerlink" href="#exemplo-de-criacao" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Projeto: Backend - API Gateway
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Título: Implementar endpoint de autenticação
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Contexto:
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  - Criar rota POST /auth/login
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  - Validar credenciais com bcrypt
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  - Retornar JWT token
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  - Documentar no Swagger
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Observações permanentes:
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  - Token expira em 24h
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  - Refresh token tem 30 dias
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  - Usar padrão definido no RFC-001
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>Status: A fazer
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Prioridade: Alta
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>Prazo: 2026-05-20
+</code></pre></div>
+<h3 id="validacoes">Validações<a class="headerlink" href="#validacoes" title="Permanent link">&para;</a></h3>
+<p>!!! warning "Validações Automáticas" - ❌ Título não pode ser vazio - ❌ Projeto deve ser selecionado - ❌ Status deve ser válido - ❌ Prioridade deve ser válida</p>
+<h2 id="estrutura-do-card-de-task">📊 Estrutura do Card de Task<a class="headerlink" href="#estrutura-do-card-de-task" title="Permanent link">&para;</a></h2>
+<h3 id="visualizacao-recolhida">Visualização Recolhida<a class="headerlink" href="#visualizacao-recolhida" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>┌────────────────────────────────────────────────────┐
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│ 🟦 Backend - API Gateway                           │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│ Implementar endpoint de autenticação               │
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│                      [A fazer] [Alta] [Expandir] ▶ │
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>└────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>Componentes:</p>
+<ul>
+<li><strong>Pill colorido</strong> (🟦) - Cor do projeto</li>
+<li><strong>Nome do projeto</strong> - Em cinza</li>
+<li><strong>Título da task</strong> - Em destaque</li>
+<li><strong>Badges</strong> - Status e prioridade</li>
+<li><strong>Indicador</strong> - "Expandir" ou "Recolher"</li>
+</ul>
+<h3 id="visualizacao-expandida">Visualização Expandida<a class="headerlink" href="#visualizacao-expandida" title="Permanent link">&para;</a></h3>
+<p>Ao clicar no card, ele expande mostrando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>┌────────────────────────────────────────────────────┐
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>│ 🟦 Backend - API Gateway                           │
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│ Implementar endpoint de autenticação               │
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│                      [A fazer] [Alta] [Recolher] ▼ │
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>├────────────────────────────────────────────────────┤
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│ Descrição:                                         │
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│ - Criar rota POST /auth/login                      │
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>│ - Validar credenciais com bcrypt                   │
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>│ ...                                                │
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>│                                                    │
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>│ 📝 Campos Editáveis                                │
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>│ ┌──────────────────────────────────────────┐     │
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>│ │ Título: [____________________________]   │     │
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>│ │ Status: [A fazer ▼] Prioridade: [Alta ▼]│     │
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>│ │ Prazo:  [2026-05-20] Projeto: [Select▼] │     │
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>│ └──────────────────────────────────────────┘     │
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>│ [Salvar alterações]                              │
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>│                                                    │
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>│ 📈 Progresso                                       │
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>│ [Lista de entradas de progresso]                  │
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>│ [Campo + Botão para adicionar]                    │
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>│                                                    │
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>│ ⏱️ Tempo                                            │
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>│ [Timer + Lançamento manual]                       │
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>│ [Lista de time entries]                           │
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>│                                                    │
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>│ 💬 Notas                                           │
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>│ [Campo + Botão para adicionar]                    │
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>└────────────────────────────────────────────────────┘
+</code></pre></div>
+<h2 id="editando-uma-task">✏️ Editando uma Task<a class="headerlink" href="#editando-uma-task" title="Permanent link">&para;</a></h2>
+<h3 id="campos-editaveis">Campos Editáveis<a class="headerlink" href="#campos-editaveis" title="Permanent link">&para;</a></h3>
+<p>Ao expandir a task, você pode editar:</p>
+<ol>
+<li><strong>Título</strong> - Campo de texto</li>
+<li><strong>Status</strong> - Dropdown com 3 opções</li>
+<li><strong>Prioridade</strong> - Dropdown com 4 opções</li>
+<li><strong>Prazo</strong> - Date picker</li>
+<li><strong>Projeto</strong> - Select com todos os projetos</li>
+<li><strong>Descrição</strong> - Textarea grande</li>
+<li><strong>Observações</strong> - Textarea para notas permanentes</li>
+</ol>
+<h3 id="como-salvar-mudancas">Como Salvar Mudanças<a class="headerlink" href="#como-salvar-mudancas" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Expanda a task clicando nela</li>
+<li>Modifique os campos desejados</li>
+<li>Clique no botão <strong>"Salvar alterações"</strong></li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Histórico Automático</p>
+</div>
+<p>Todas as mudanças são registradas no histórico com timestamp e detalhes do que foi alterado.</p>
+<h3 id="mudancas-que-geram-historico">Mudanças que Geram Histórico<a class="headerlink" href="#mudancas-que-geram-historico" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Registro no Histórico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mudar status</td>
+<td>✅ "Status mudou de X para Y"</td>
+</tr>
+<tr>
+<td>Mudar prioridade</td>
+<td>✅ "Prioridade mudou de X para Y"</td>
+</tr>
+<tr>
+<td>Mudar título</td>
+<td>✅ "Título mudou"</td>
+</tr>
+<tr>
+<td>Mudar projeto</td>
+<td>✅ "Projeto mudou"</td>
+</tr>
+<tr>
+<td>Mudar prazo</td>
+<td>✅ "Prazo alterado"</td>
+</tr>
+<tr>
+<td>Alterar descrição</td>
+<td>✅ "Descrição atualizada"</td>
+</tr>
+<tr>
+<td>Alterar observações</td>
+<td>✅ "Observações atualizadas"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="status-da-task">🏷️ Status da Task<a class="headerlink" href="#status-da-task" title="Permanent link">&para;</a></h2>
+<h3 id="opcoes-disponiveis">Opções Disponíveis<a class="headerlink" href="#opcoes-disponiveis" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Badge</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A fazer</strong></td>
+<td>🔵 Azul</td>
+<td>Task não iniciada</td>
+</tr>
+<tr>
+<td><strong>Em andamento</strong></td>
+<td>🟡 Amarelo</td>
+<td>Task sendo trabalhada ativamente</td>
+</tr>
+<tr>
+<td><strong>Concluída</strong></td>
+<td>🟢 Verde</td>
+<td>Task finalizada</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workflow-sugerido">Workflow Sugerido<a class="headerlink" href="#workflow-sugerido" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>📝 Criar → 🔵 A fazer → 🟡 Em andamento → 🟢 Concluída
+</code></pre></div>
+<h3 id="filtrar-por-status">Filtrar por Status<a class="headerlink" href="#filtrar-por-status" title="Permanent link">&para;</a></h3>
+<p>Na seção de filtros, clique em <strong>"Status ▼"</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>☐ A fazer
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>☐ Em andamento
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>☐ Concluída
+</code></pre></div>
+<ul>
+<li>Sem nenhuma marcada = mostra todos</li>
+<li>Marque uma ou mais para filtrar</li>
+</ul>
+<h2 id="prioridade-da-task">🎯 Prioridade da Task<a class="headerlink" href="#prioridade-da-task" title="Permanent link">&para;</a></h2>
+<h3 id="niveis-de-prioridade">Níveis de Prioridade<a class="headerlink" href="#niveis-de-prioridade" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Prioridade</th>
+<th>Badge</th>
+<th>Uso Recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Baixa</strong></td>
+<td>🟦 Azul claro</td>
+<td>Tasks sem urgência, melhorias futuras</td>
+</tr>
+<tr>
+<td><strong>Média</strong></td>
+<td>🟨 Amarelo</td>
+<td>Tasks do dia-a-dia, fluxo normal</td>
+</tr>
+<tr>
+<td><strong>Alta</strong></td>
+<td>🟧 Laranja</td>
+<td>Tasks urgentes, impacto no prazo</td>
+</tr>
+<tr>
+<td><strong>Crítica</strong></td>
+<td>🟥 Vermelho</td>
+<td>Bloqueadores, problemas em produção</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boas-praticas">Boas Práticas<a class="headerlink" href="#boas-praticas" title="Permanent link">&para;</a></h3>
+<p>!!! tip "Usando Prioridades" - 🟥 <strong>Crítica</strong>: Use apenas para emergências reais - 🟧 <strong>Alta</strong>: Tasks que afetam deadlines importantes - 🟨 <strong>Média</strong>: A maioria das tasks do dia-a-dia - 🟦 <strong>Baixa</strong>: Backlog, melhorias futuras</p>
+<h3 id="filtrar-por-prioridade">Filtrar por Prioridade<a class="headerlink" href="#filtrar-por-prioridade" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>☐ Baixa
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>☐ Média
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>☐ Alta
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>☐ Crítica
+</code></pre></div>
+<p>Combine com filtro de status para visualizações específicas:</p>
+<ul>
+<li>Tasks Críticas Em Andamento</li>
+<li>Tasks de Alta Prioridade A Fazer</li>
+</ul>
+<h2 id="vinculacao-com-projetos">📁 Vinculação com Projetos<a class="headerlink" href="#vinculacao-com-projetos" title="Permanent link">&para;</a></h2>
+<h3 id="importancia-do-projeto">Importância do Projeto<a class="headerlink" href="#importancia-do-projeto" title="Permanent link">&para;</a></h3>
+<p>Toda task deve estar vinculada a um projeto porque:</p>
+<ol>
+<li><strong>Organização</strong> - Agrupa tasks relacionadas</li>
+<li><strong>Contexto</strong> - Identifica o escopo do trabalho</li>
+<li><strong>Filtros</strong> - Permite focar em um projeto específico</li>
+<li><strong>Relatórios</strong> - Gera métricas por projeto</li>
+<li><strong>Visualização</strong> - Cor do projeto aparece no card</li>
+</ol>
+<h3 id="mudando-de-projeto">Mudando de Projeto<a class="headerlink" href="#mudando-de-projeto" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Expanda a task</li>
+<li>No campo "Projeto", selecione outro projeto</li>
+<li>Clique em "Salvar alterações"</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Histórico Preservado</p>
+</div>
+<p>O histórico da task é mantido ao mudar de projeto.</p>
+<h3 id="filtrar-por-projeto">Filtrar por Projeto<a class="headerlink" href="#filtrar-por-projeto" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Projetos ▼
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>☐ Backend - API Gateway
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>☐ Frontend - Dashboard
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>☐ DevOps - Infraestrutura
+</code></pre></div>
+<h2 id="prazo-due-date">📅 Prazo (Due Date)<a class="headerlink" href="#prazo-due-date" title="Permanent link">&para;</a></h2>
+<h3 id="configurando-prazo">Configurando Prazo<a class="headerlink" href="#configurando-prazo" title="Permanent link">&para;</a></h3>
+<ol>
+<li>No formulário ou ao editar, clique no campo "Prazo"</li>
+<li>Selecione a data no calendário</li>
+<li>Salve a task</li>
+</ol>
+<h3 id="prazo-vencido">Prazo Vencido<a class="headerlink" href="#prazo-vencido" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Visual de Prazo</p>
+</div>
+<p>Tasks com prazo vencido podem ter indicação visual (funcionalidade futura).</p>
+<h3 id="removendo-prazo">Removendo Prazo<a class="headerlink" href="#removendo-prazo" title="Permanent link">&para;</a></h3>
+<p>Para remover um prazo:</p>
+<ol>
+<li>Limpe o campo de data</li>
+<li>Salve alterações</li>
+<li>O prazo será definido como <code>null</code></li>
+</ol>
+<h2 id="descricao-e-observacoes">📝 Descrição e Observações<a class="headerlink" href="#descricao-e-observacoes" title="Permanent link">&para;</a></h2>
+<h3 id="diferenca-entre-campos">Diferença Entre Campos<a class="headerlink" href="#diferenca-entre-campos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Propósito</th>
+<th>Quando Usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Descrição</strong></td>
+<td>Contexto atual, links, detalhes</td>
+<td>Informações que podem mudar</td>
+</tr>
+<tr>
+<td><strong>Observações</strong></td>
+<td>Acordos permanentes, regras</td>
+<td>Informações que não mudam</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exemplo-pratico">Exemplo Prático<a class="headerlink" href="#exemplo-pratico" title="Permanent link">&para;</a></h3>
+<p><strong>Descrição:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Sprint atual: Fase 2 do projeto
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Endpoints a desenvolver:
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>- POST /users (criar usuário)
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>- GET /users/:id (buscar usuário)
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>- PUT /users/:id (atualizar usuário)
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>Links úteis:
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>- Figma: https://figma.com/...
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>- Jira: PROJ-123
+</code></pre></div>
+<p><strong>Observações Permanentes:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Regras de negócio:
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>- Email deve ser único
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>- Senha mínimo 8 caracteres
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>- Validar CPF com algoritmo padrão
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Decisões arquiteturais:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>- Usar bcrypt para hash de senha
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>- JWT com expiração de 24h
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>- Rate limit: 100 req/min por IP
+</code></pre></div>
+<h2 id="buscando-tasks">🔍 Buscando Tasks<a class="headerlink" href="#buscando-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="campo-de-busca">Campo de Busca<a class="headerlink" href="#campo-de-busca" title="Permanent link">&para;</a></h3>
+<p>Digite no campo <strong>"Buscar titulo ou descricao"</strong> para filtrar tasks em tempo real.</p>
+<p>A busca procura em:</p>
+<ul>
+<li>✅ Título da task</li>
+<li>✅ Descrição</li>
+<li>✅ Observações</li>
+</ul>
+<h3 id="busca-case-insensitive">Busca Case-Insensitive<a class="headerlink" href="#busca-case-insensitive" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&quot;autenticação&quot; encontra:
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>- &quot;Implementar AUTENTICAÇÃO&quot;
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>- &quot;Sistema de autenticação JWT&quot;
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>- &quot;autenticação oauth&quot;
+</code></pre></div>
+<h3 id="combinando-busca-com-filtros">Combinando Busca com Filtros<a class="headerlink" href="#combinando-busca-com-filtros" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Busca: &quot;endpoint&quot;
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Status: ☑ Em andamento
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Prioridade: ☑ Alta
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Projeto: ☑ Backend - API Gateway
+</code></pre></div>
+<p>Resultado: Tasks em andamento, alta prioridade, do projeto Backend, que contenham "endpoint".</p>
+<h2 id="progresso-e-notas">📊 Progresso e Notas<a class="headerlink" href="#progresso-e-notas" title="Permanent link">&para;</a></h2>
+<h3 id="registrando-progresso">Registrando Progresso<a class="headerlink" href="#registrando-progresso" title="Permanent link">&para;</a></h3>
+<p>Progresso = marcos alcançados durante o trabalho na task.</p>
+<p><strong>Como adicionar:</strong></p>
+<ol>
+<li>Expanda a task</li>
+<li>Na seção "Progresso", digite:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Endpoint POST /users implementado e testado
+</code></pre></div></li>
+<li>Clique em "Registrar progresso"</li>
+</ol>
+<p><strong>Resultado:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>📈 Endpoint POST /users implementado e testado
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>   15/05/2026 14:30
+</code></pre></div>
+<h3 id="registrando-notas">Registrando Notas<a class="headerlink" href="#registrando-notas" title="Permanent link">&para;</a></h3>
+<p>Notas = informações contextuais, lembretes, combinados.</p>
+<p><strong>Como adicionar:</strong></p>
+<ol>
+<li>Role até o final da task expandida</li>
+<li>Digite a nota:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Reunião com cliente agendada para terça 14h
+</code></pre></div></li>
+<li>Clique em "Registrar nota"</li>
+</ol>
+<p><strong>Resultado:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>💬 Reunião com cliente agendada para terça 14h
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>   15/05/2026 16:45
+</code></pre></div>
+<h3 id="diferenca-progresso-vs-nota">Diferença: Progresso vs Nota<a class="headerlink" href="#diferenca-progresso-vs-nota" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Progresso</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Propósito</strong></td>
+<td>Marcos técnicos completados</td>
+<td>Contexto, lembretes</td>
+</tr>
+<tr>
+<td><strong>Exemplo</strong></td>
+<td>"API integrada com sucesso"</td>
+<td>"Cliente pediu mudança no layout"</td>
+</tr>
+<tr>
+<td><strong>Uso</strong></td>
+<td>Documentar avanço técnico</td>
+<td>Registrar decisões/eventos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rastreamento-de-tempo">⏱️ Rastreamento de Tempo<a class="headerlink" href="#rastreamento-de-tempo" title="Permanent link">&para;</a></h2>
+<p>Veja detalhes completos em <a href="../time-tracking/">Controle de Tempo</a>.</p>
+<h3 id="resumo-rapido">Resumo Rápido<a class="headerlink" href="#resumo-rapido" title="Permanent link">&para;</a></h3>
+<p><strong>Timer Automático:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[▶ Iniciar timer]  ou  [⏸ Parar timer]
+</code></pre></div>
+<p><strong>Lançamento Manual:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Início: [📅 2026-05-15] [🕐 09:00]
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>Fim:    [📅 2026-05-15] [🕐 11:30]
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>Nota:   Desenvolvimento do backend
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>[Registrar tempo manual]
+</code></pre></div>
+<p><strong>Visualização:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>⏱️ 2h 30m | 15/05 09:00 até 11:30
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>   Desenvolvimento do backend
+</code></pre></div>
+<h2 id="metricas-e-estatisticas">📈 Métricas e Estatísticas<a class="headerlink" href="#metricas-e-estatisticas" title="Permanent link">&para;</a></h2>
+<h3 id="cards-de-resumo-topo">Cards de Resumo (Topo)<a class="headerlink" href="#cards-de-resumo-topo" title="Permanent link">&para;</a></h3>
+<p>Após criar tasks, os cards mostram:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>┌─────────────────────────────────────────────────┐
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>│ Total │ A fazer │ Em andamento │ Concluídas │ Tempo │
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>│  25   │   12    │      8       │     5      │ 42h   │
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>└─────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="timeline-de-atividades">Timeline de Atividades<a class="headerlink" href="#timeline-de-atividades" title="Permanent link">&para;</a></h3>
+<p>Todas as ações aparecem no histórico:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>📋 Histórico detalhado
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>🔄 Status mudou de &quot;A fazer&quot; para &quot;Em andamento&quot;
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>   Task: Implementar endpoint de autenticação
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>   Projeto: Backend - API Gateway
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>   15/05/2026 09:15
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>⏱️ Tempo registrado: 2h 30m
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>   Task: Implementar endpoint de autenticação
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>   15/05/2026 11:45
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>📝 Nota adicionada
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>   Task: Implementar endpoint de autenticação
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>   15/05/2026 14:20
+</code></pre></div>
+<h2 id="boas-praticas_1">🎯 Boas Práticas<a class="headerlink" href="#boas-praticas_1" title="Permanent link">&para;</a></h2>
+<h3 id="do-faca">✅ DO - Faça<a class="headerlink" href="#do-faca" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Títulos Descritivos</strong></li>
+<li>✅ "Implementar autenticação JWT"</li>
+<li>
+<p>❌ "Fazer API"</p>
+</li>
+<li>
+<p><strong>Descrições Completas</strong></p>
+</li>
+<li>Inclua links relevantes</li>
+<li>Liste subtarefas/checklist</li>
+<li>
+<p>Documente decisões técnicas</p>
+</li>
+<li>
+<p><strong>Mantenha Atualizado</strong></p>
+</li>
+<li>Mude status conforme progride</li>
+<li>Registre progresso regularmente</li>
+<li>
+<p>Adicione notas de contexto</p>
+</li>
+<li>
+<p><strong>Use Prioridades Corretamente</strong></p>
+</li>
+<li>Não abuse de "Crítica"</li>
+<li>
+<p>Reavalie prioridades periodicamente</p>
+</li>
+<li>
+<p><strong>Registre Tempo</strong></p>
+</li>
+<li>Use timer para tasks longas</li>
+<li>Lance manualmente quando esquecer</li>
+<li>Documente o que foi feito</li>
+</ol>
+<h3 id="dont-evite">❌ DON'T - Evite<a class="headerlink" href="#dont-evite" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Títulos Vagos</strong></li>
+<li>❌ "Trabalhar no projeto"</li>
+<li>❌ "Reunião"</li>
+<li>
+<p>❌ "Bug"</p>
+</li>
+<li>
+<p><strong>Tasks Gigantes</strong></p>
+</li>
+<li>❌ "Desenvolver sistema completo"</li>
+<li>
+<p>✅ Quebre em múltiplas tasks</p>
+</li>
+<li>
+<p><strong>Ignorar Descrições</strong></p>
+</li>
+<li>❌ Deixar campos vazios</li>
+<li>
+<p>❌ Não documentar contexto</p>
+</li>
+<li>
+<p><strong>Esquecer de Fechar</strong></p>
+</li>
+<li>❌ Tasks concluídas em "A fazer"</li>
+<li>❌ Acúmulo de tasks antigas</li>
+</ol>
+<h2 id="workflows-sugeridos">🚀 Workflows Sugeridos<a class="headerlink" href="#workflows-sugeridos" title="Permanent link">&para;</a></h2>
+<h3 id="workflow-diario">Workflow Diário<a class="headerlink" href="#workflow-diario" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>graph LR
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    A[Manhã] --&gt; B[Revisar tasks A fazer]
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    B --&gt; C[Priorizar 3-5 tasks]
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    C --&gt; D[Mudar para Em andamento]
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    D --&gt; E[Iniciar timer]
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    E --&gt; F[Trabalhar]
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>    F --&gt; G[Registrar progresso]
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    G --&gt; H[Parar timer]
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    H --&gt; I[Marcar como Concluída]
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    I --&gt; J[Próxima task]
+</code></pre></div>
+<h3 id="workflow-semanal">Workflow Semanal<a class="headerlink" href="#workflow-semanal" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Segunda:
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>- Revisar tasks da semana anterior
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>- Planejar tasks da semana
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>- Definir prioridades
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>Sexta:
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>- Marcar tasks concluídas
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>- Registrar progresso em andamento
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>- Gerar relatório semanal
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>- Planejar próxima semana
+</code></pre></div>
+<h2 id="dicas-avancadas">💡 Dicas Avançadas<a class="headerlink" href="#dicas-avancadas" title="Permanent link">&para;</a></h2>
+<h3 id="atalhos-visuais">Atalhos Visuais<a class="headerlink" href="#atalhos-visuais" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Cor do projeto</strong> - Identifique rapidamente o contexto</li>
+<li><strong>Badges de status</strong> - Estado visual imediato</li>
+<li><strong>Prioridade</strong> - Cores chamativas para urgência</li>
+</ul>
+<h3 id="organizacao">Organização<a class="headerlink" href="#organizacao" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Por Projeto</strong></li>
+<li>Filtre por um projeto</li>
+<li>
+<p>Foque no contexto específico</p>
+</li>
+<li>
+<p><strong>Por Urgência</strong></p>
+</li>
+<li>Filtre Alta + Crítica</li>
+<li>
+<p>Combine com status A fazer</p>
+</li>
+<li>
+<p><strong>Por Timeline</strong></p>
+</li>
+<li>Use o histórico para review</li>
+<li>Identifique padrões</li>
+</ol>
+<h3 id="relatorios">Relatórios<a class="headerlink" href="#relatorios" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Diários</strong></li>
+<li>O que foi feito hoje</li>
+<li>
+<p>Quanto tempo levou</p>
+</li>
+<li>
+<p><strong>Semanais</strong></p>
+</li>
+<li>Tasks completadas</li>
+<li>Tempo por projeto</li>
+<li>
+<p>Blockers encontrados</p>
+</li>
+<li>
+<p><strong>Mensais</strong></p>
+</li>
+<li>Métricas de produtividade</li>
+<li>Análise de estimativas vs real</li>
+</ol>
+<h2 id="proximos-passos">🔗 Próximos Passos<a class="headerlink" href="#proximos-passos" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../time-tracking/">Controle de Tempo</a> - Timer e lançamentos manuais</li>
+<li><a href="../work-hours/">Horas Trabalhadas</a> - Visualização gráfica</li>
+<li><a href="../projects/">Projetos</a> - Gerenciar contextos</li>
+<li><a href="../reports/">Relatórios</a> - Gerar análises</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

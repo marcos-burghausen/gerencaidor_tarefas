@@ -1,0 +1,588 @@
+<!doctype html>
+<html class="dark" lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Projetos - Task History Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#adc6ff",
+              "inverse-on-surface": "#313030",
+              "on-primary-fixed": "#001a42",
+              "on-secondary-fixed": "#23005c",
+              "primary-fixed-dim": "#adc6ff",
+              "surface-container-lowest": "#0e0e0e",
+              "on-primary-fixed-variant": "#004395",
+              "primary-fixed": "#d8e2ff",
+              "on-secondary-container": "#c4abff",
+              "on-secondary-fixed-variant": "#5516be",
+              outline: "#8c909f",
+              "surface-dim": "#131313",
+              "outline-variant": "#424754",
+              "surface-container": "#20201f",
+              "secondary-container": "#571bc1",
+              "on-tertiary-fixed-variant": "#005236",
+              secondary: "#d0bcff",
+              "inverse-surface": "#e5e2e1",
+              "error-container": "#93000a",
+              "on-error": "#690005",
+              "tertiary-fixed": "#6ffbbe",
+              "on-tertiary-fixed": "#002113",
+              "on-surface-variant": "#c2c6d6",
+              "on-surface": "#e5e2e1",
+              "primary-container": "#4d8eff",
+              "inverse-primary": "#005ac2",
+              "surface-bright": "#393939",
+              "on-background": "#e5e2e1",
+              "on-tertiary-container": "#00311f",
+              "surface-container-highest": "#353535",
+              "surface-container-low": "#1c1b1b",
+              "on-primary": "#002e6a",
+              "secondary-fixed": "#e9ddff",
+              error: "#ffb4ab",
+              tertiary: "#4edea3",
+              "on-primary-container": "#00285d",
+              surface: "#131313",
+              "tertiary-container": "#00a572",
+              "surface-container-high": "#2a2a2a",
+              "on-tertiary": "#003824",
+              background: "#131313",
+              "surface-tint": "#adc6ff",
+              "on-error-container": "#ffdad6",
+              "secondary-fixed-dim": "#d0bcff",
+              "on-secondary": "#3c0091",
+              "tertiary-fixed-dim": "#4edea3",
+              "surface-variant": "#353535",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "16px",
+              base: "4px",
+              md: "16px",
+              xs: "4px",
+              "margin-mobile": "16px",
+              "margin-desktop": "32px",
+              xl: "32px",
+              lg: "24px",
+              sm: "8px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "headline-md": ["Inter"],
+              display: ["Inter"],
+              "title-lg": ["Inter"],
+              "label-sm": ["Inter"],
+              "headline-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "label-md": ["Inter"],
+            },
+            fontSize: {
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              display: [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "title-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+              "label-sm": ["11px", { lineHeight: "16px", fontWeight: "600" }],
+              "headline-lg": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.01em",
+                  fontWeight: "500",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        vertical-align: middle;
+      }
+      body {
+        background-color: #131313;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body-md overflow-hidden">
+    <!-- SideNavBar Anchor -->
+    <aside
+      class="fixed left-0 top-0 h-screen w-[250px] bg-surface-container-low border-r border-outline-variant flex flex-col py-lg px-md z-50"
+    >
+      <div class="mb-xl px-sm">
+        <div class="flex items-center gap-sm mb-base">
+          <img
+            src="{{DATA:IMAGE:IMAGE_38}}"
+            alt="Task History Hub Logo"
+            class="w-10 h-10 rounded-lg"
+          />
+          <h1 class="font-headline-md text-headline-md font-bold text-primary">
+            Task History Hub
+          </h1>
+        </div>
+        <p
+          class="font-label-md text-label-md text-on-surface-variant opacity-70"
+        >
+          Sute de Produtividade
+        </p>
+      </div>
+      <nav class="flex-1 space-y-base">
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-label-md text-label-md">Início</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">assignment</span>
+          <span class="font-label-md text-label-md">Tarefas</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-primary font-bold border-r-2 border-primary bg-primary/5 hover:bg-surface-container-high"
+          href="#"
+        >
+          <span class="material-symbols-outlined">folder</span>
+          <span class="font-label-md text-label-md">Projetos</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">schedule</span>
+          <span class="font-label-md text-label-md">Horas Trabalhadas</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">library_books</span>
+          <span class="font-label-md text-label-md">Base de Conhecimento</span>
+        </a>
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span class="font-label-md text-label-md">Relatórios</span>
+        </a>
+      </nav>
+      <div class="mt-auto pt-lg">
+        <a
+          class="flex items-center gap-md px-md py-sm rounded transition-colors duration-200 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          href="#"
+        >
+          <span class="material-symbols-outlined">logout</span>
+          <span class="font-label-md text-label-md">Sair</span>
+        </a>
+      </div>
+    </aside>
+    <!-- TopAppBar Anchor -->
+    <header
+      class="fixed top-0 right-0 left-[250px] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-lg w-full z-40"
+    >
+      <div class="flex items-center gap-md flex-1">
+        <div class="relative w-full max-w-md">
+          <span
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+            >search</span
+          >
+          <input
+            class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-4 py-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+            placeholder="Pesquisar projetos..."
+            type="text"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-lg">
+        <div class="flex items-center gap-md">
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+          >
+            <span class="material-symbols-outlined">timer</span>
+          </button>
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors duration-200 relative"
+          >
+            <span class="material-symbols-outlined">notifications</span>
+            <span
+              class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"
+            ></span>
+          </button>
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+          >
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+        </div>
+        <div class="h-8 w-px bg-outline-variant"></div>
+        <div class="flex items-center gap-sm">
+          <img
+            alt="Perfil do Usuário"
+            class="w-8 h-8 rounded-full border border-outline-variant"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBylklmp-N6ZlapX1hWGXGGOrlsie0MTR67EMJ4zTPYL-f2mMRfX22rLsHMwH3QZ2kyhFKySjTTWv2Za9RAeCPzM8QlFQe_VqLDwdueKkfh_UGoGgfzBGyX9YOe6pa1UHVhhW4Mn87gwdcrhFHleUx3dxVPOyKq8VAHF9A8YRXgAazCr55DoNscBKGbmdggaBVaKJWGhiRV0OwCModO5RMnubUBKm2XeIzm_PSW6b0M7LP7ra18xaQoB6QUrhfyHBLV56CnVK2RwTB7"
+          />
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="ml-[250px] pt-16 h-screen overflow-y-auto bg-background">
+      <div class="max-w-7xl mx-auto p-lg">
+        <!-- Page Header -->
+        <div class="flex items-end justify-between mb-xl">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">
+              Projetos
+            </h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Gerencie as iniciativas do seu espaço de trabalho e alocação de
+              recursos.
+            </p>
+          </div>
+          <button
+            class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all"
+          >
+            <span class="material-symbols-outlined">add</span>
+            Novo Projeto
+          </button>
+        </div>
+        <!-- Bento Grid of Projects -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- Project Card 1 -->
+          <div
+            class="group relative bg-surface-container-high border border-outline-variant rounded-xl p-lg hover:border-primary transition-all duration-300"
+          >
+            <div class="flex justify-between items-start mb-md">
+              <div
+                class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >architecture</span
+                >
+              </div>
+              <span
+                class="bg-primary/10 text-primary px-sm py-[2px] rounded-full text-label-sm font-label-sm"
+                >Ativo</span
+              >
+            </div>
+            <h3 class="font-title-lg text-title-lg text-on-surface mb-sm">
+              Infraestrutura em Nuvem
+            </h3>
+            <p class="text-on-surface-variant text-body-md line-clamp-2 mb-lg">
+              Projetando e implementando uma arquitetura de nuvem escalável
+              multi-região com alta disponibilidade...
+            </p>
+            <div
+              class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant/30"
+            >
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Tarefas
+                </p>
+                <p class="font-title-lg text-on-surface">24 / 45</p>
+              </div>
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Horas
+                </p>
+                <p class="font-title-lg text-on-surface">128.5h</p>
+              </div>
+            </div>
+            <button
+              class="mt-lg w-full py-sm border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-label-md transition-all"
+            >
+              Ver mais
+            </button>
+          </div>
+          <!-- Project Card 2 -->
+          <div
+            class="group relative bg-surface-container-high border border-outline-variant rounded-xl p-lg hover:border-secondary transition-all duration-300"
+          >
+            <div class="flex justify-between items-start mb-md">
+              <div
+                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >brush</span
+                >
+              </div>
+              <span
+                class="bg-secondary/10 text-secondary px-sm py-[2px] rounded-full text-label-sm font-label-sm"
+                >Revisão</span
+              >
+            </div>
+            <h3 class="font-title-lg text-title-lg text-on-surface mb-sm">
+              Sistema de Design UI
+            </h3>
+            <p class="text-on-surface-variant text-body-md line-clamp-2 mb-lg">
+              Refatorando a biblioteca de componentes globais para corresponder
+              aos novos tokens de identidade visual...
+            </p>
+            <div
+              class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant/30"
+            >
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Tarefas
+                </p>
+                <p class="font-title-lg text-on-surface">89 / 92</p>
+              </div>
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Horas
+                </p>
+                <p class="font-title-lg text-on-surface">412h</p>
+              </div>
+            </div>
+            <button
+              class="mt-lg w-full py-sm border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-label-md transition-all"
+            >
+              Ver mais
+            </button>
+          </div>
+          <!-- Project Card 3 -->
+          <div
+            class="group relative bg-surface-container-high border border-outline-variant rounded-xl p-lg hover:border-tertiary transition-all duration-300"
+          >
+            <div class="flex justify-between items-start mb-md">
+              <div
+                class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >terminal</span
+                >
+              </div>
+              <span
+                class="bg-tertiary/10 text-tertiary px-sm py-[2px] rounded-full text-label-sm font-label-sm"
+                >Planejamento</span
+              >
+            </div>
+            <h3 class="font-title-lg text-title-lg text-on-surface mb-sm">
+              API Gateway V2
+            </h3>
+            <p class="text-on-surface-variant text-body-md line-clamp-2 mb-lg">
+              Implementação de um gateway customizado em Rust para lidar com 10x
+              mais conexões simultâneas com baixa latência...
+            </p>
+            <div
+              class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant/30"
+            >
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Tarefas
+                </p>
+                <p class="font-title-lg text-on-surface">5 / 12</p>
+              </div>
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Horas
+                </p>
+                <p class="font-title-lg text-on-surface">12h</p>
+              </div>
+            </div>
+            <button
+              class="mt-lg w-full py-sm border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-label-md transition-all"
+            >
+              Ver mais
+            </button>
+          </div>
+          <!-- Project Card 4 -->
+          <div
+            class="group relative bg-surface-container-high border border-outline-variant rounded-xl p-lg hover:border-error transition-all duration-300"
+          >
+            <div class="flex justify-between items-start mb-md">
+              <div
+                class="w-10 h-10 rounded-full bg-error flex items-center justify-center text-on-error"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >security</span
+                >
+              </div>
+              <span
+                class="bg-error/10 text-error px-sm py-[2px] rounded-full text-label-sm font-label-sm"
+                >Crítico</span
+              >
+            </div>
+            <h3 class="font-title-lg text-title-lg text-on-surface mb-sm">
+              Auditoria de Segurança
+            </h3>
+            <p class="text-on-surface-variant text-body-md line-clamp-2 mb-lg">
+              Avaliação trimestral de segurança e testes de intrusão em todos os
+              endpoints e sub-redes de produção...
+            </p>
+            <div
+              class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant/30"
+            >
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Tarefas
+                </p>
+                <p class="font-title-lg text-on-surface">12 / 12</p>
+              </div>
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Horas
+                </p>
+                <p class="font-title-lg text-on-surface">60h</p>
+              </div>
+            </div>
+            <button
+              class="mt-lg w-full py-sm border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-label-md transition-all"
+            >
+              Ver mais
+            </button>
+          </div>
+          <!-- Project Card 5 -->
+          <div
+            class="group relative bg-surface-container-high border border-outline-variant rounded-xl p-lg hover:border-primary-container transition-all duration-300"
+          >
+            <div class="flex justify-between items-start mb-md">
+              <div
+                class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >database</span
+                >
+              </div>
+              <span
+                class="bg-primary-container/10 text-primary-container px-sm py-[2px] rounded-full text-label-sm font-label-sm"
+                >Em Pausa</span
+              >
+            </div>
+            <h3 class="font-title-lg text-title-lg text-on-surface mb-sm">
+              Migração de Legado
+            </h3>
+            <p class="text-on-surface-variant text-body-md line-clamp-2 mb-lg">
+              Movendo dados históricos de servidores SQL on-premise para
+              instâncias distribuídas de MongoDB na nuvem...
+            </p>
+            <div
+              class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant/30"
+            >
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Tarefas
+                </p>
+                <p class="font-title-lg text-on-surface">0 / 4</p>
+              </div>
+              <div>
+                <p
+                  class="text-label-sm text-on-surface-variant uppercase tracking-wider"
+                >
+                  Horas
+                </p>
+                <p class="font-title-lg text-on-surface">0h</p>
+              </div>
+            </div>
+            <button
+              class="mt-lg w-full py-sm border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-label-md transition-all"
+            >
+              Ver mais
+            </button>
+          </div>
+          <!-- Add Project Placeholder Card -->
+          <div
+            class="group border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-xl hover:bg-surface-container hover:border-primary transition-all cursor-pointer"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-md group-hover:bg-primary/20 transition-all"
+            >
+              <span
+                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-headline-lg"
+                >add_circle</span
+              >
+            </div>
+            <span
+              class="font-title-lg text-on-surface-variant group-hover:text-primary"
+              >Novo Projeto</span
+            >
+            <p class="text-label-md text-on-surface-variant opacity-60">
+              Inicie uma nova trilha de produtividade
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Decorative background elements -->
+      <div class="fixed bottom-0 right-0 p-lg opacity-10 pointer-events-none">
+        <img
+          class="w-64 h-64 grayscale contrast-200"
+          data-alt="A subtle background watermark logo of the productivity app 'Task History Hub', styled as a minimalist, flat geometric icon. The logo is rendered in a soft grayscale with high transparency to blend into the dark theme of the user interface."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKnAttmsvUFSgYpK5WNt1K9Jr0ByhqC71J--IIgMMTf3QULrs79bRmdq5BxPPJ4snP7hbn7IGmkd2oEG5b6OV1jKolxSzDyorT8v7flSr_9bXRpdawen1_kHStU9pvfK-dueBZjjBZ6qpDvYDDdTy0B5sGII3cn3ioZEVasTAS9ZRrmp5B1Bl9t61gJRZKaC9jDa1D4cAU3EbhKuhejMUtXJgtzWV2Fod6fMZGgaRajHyDNkU7RyDtgkP-Zd7ZV-VctX_qHfF6-G2d"
+        />
+      </div>
+    </main>
+  </body>
+</html>
