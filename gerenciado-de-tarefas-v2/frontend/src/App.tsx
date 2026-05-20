@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { AppShell } from "./components/layout/AppShell";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HomePage } from "./pages/HomePage";
@@ -12,6 +11,7 @@ import { HoursPage } from "./pages/HoursPage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { AdminPage } from "./pages/AdminPage";
 import { getCurrentUser } from "./services/auth";
 import { useAuthStore } from "./stores/authStore";
 
@@ -59,20 +59,14 @@ export function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
-      <Route
-        path="/app"
-        element={
-          <ProtectedRoute>
-            <AppShell />
-          </ProtectedRoute>
-        }
-      >
+      <Route path="/app" element={<AppShell />}>
         <Route index element={<DashboardPage />} />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="tasks" element={<TasksPage />} />
         <Route path="hours" element={<HoursPage />} />
         <Route path="knowledge" element={<KnowledgeBasePage />} />
         <Route path="reports" element={<ReportsPage />} />
+        <Route path="admin" element={<AdminPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

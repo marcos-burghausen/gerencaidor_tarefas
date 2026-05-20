@@ -7,8 +7,9 @@ const NAV_LINKS = [
   { to: "/app/tasks", icon: "assignment", label: "Tarefas" },
   { to: "/app/projects", icon: "folder", label: "Projetos" },
   { to: "/app/hours", icon: "schedule", label: "Horas Trabalhadas" },
-  { to: "/app/knowledge", icon: "library_books", label: "Conhecimento" },
+  { to: "/app/knowledge", icon: "library_books", label: "Base de Conhecimento" },
   { to: "/app/reports", icon: "bar_chart", label: "Relatórios" },
+  { to: "/app/admin", icon: "admin_panel_settings", label: "Administração" },
 ];
 
 export function AppShell() {
@@ -40,7 +41,7 @@ export function AppShell() {
           </h1>
         </Link>
         <p className="text-sm font-medium mt-4 truncate" style={{ color: "var(--text-muted)" }}>
-          {user?.full_name || user?.email || "Productivity Suite"}
+          {user?.full_name || user?.email || "Suite de Produtividade"}
         </p>
       </div>
 
